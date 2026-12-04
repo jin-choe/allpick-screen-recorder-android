@@ -99,7 +99,7 @@ jobs:
           mkdir -p release-assets
           TAG="${GITHUB_REF_NAME#v}"
           if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
-            TAG="1.0.4"
+            TAG="1.0.5"
           fi
           cp app/build/outputs/apk/release/app-release.apk "release-assets/AllpickScreenRecorder-v${TAG}.apk"
           cp app/build/outputs/bundle/release/app-release.aab "release-assets/AllpickScreenRecorder-v${TAG}.aab"

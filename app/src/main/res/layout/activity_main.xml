@@ -712,6 +712,16 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Cross-Promo Other Allpick Apps -->
+            <LinearLayout
+                android:id="@+id/crossPromoContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="8dp"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
             <!-- Footer -->
             <TextView
                 android:id="@+id/tvFooterInfo"
@@ -720,7 +730,7 @@
                 android:gravity="center"
                 android:paddingTop="4dp"
                 android:paddingBottom="6dp"
-                android:text="Allpick 무료 화면 녹화기 v1.0.3 · 녹화 영상 100% 기기 로컬 저장\n공식 사이트: tools.allpick.org/screen-recorder/"
+                android:text="Allpick 화면 녹화기 v1.0.5 · 녹화 영상 100% 기기 로컬 저장\n공식 사이트: tools.allpick.org/screen-recorder/"
                 android:textColor="@color/text_muted"
                 android:textSize="11.5sp" />
 
