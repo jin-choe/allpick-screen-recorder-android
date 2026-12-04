@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.media.projection.MediaProjectionConfig
 import android.media.projection.MediaProjectionManager
 import android.net.Uri
 import android.os.Build
@@ -60,6 +61,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnCd5: MaterialButton
 
     private lateinit var swFloatingBubble: SwitchMaterial
+    private lateinit var swFullScreenCapture: SwitchMaterial
     private lateinit var swShakeStop: SwitchMaterial
     private lateinit var swScreenOffStop: SwitchMaterial
 
@@ -151,6 +153,7 @@ class MainActivity : AppCompatActivity() {
         btnCd5 = findViewById(R.id.btnCd5)
 
         swFloatingBubble = findViewById(R.id.swFloatingBubble)
+        swFullScreenCapture = findViewById(R.id.swFullScreenCapture)
         swShakeStop = findViewById(R.id.swShakeStop)
         swScreenOffStop = findViewById(R.id.swScreenOffStop)
 
@@ -225,6 +228,9 @@ class MainActivity : AppCompatActivity() {
             updateConfig(config.copy(showFloatingBubble = isChecked))
             updateOverlayPermissionBanner()
         }
+        swFullScreenCapture.setOnCheckedChangeListener { _, isChecked ->
+            updateConfig(config.copy(captureFullScreen = isChecked))
+        }
         swShakeStop.setOnCheckedChangeListener { _, isChecked ->
             updateConfig(config.copy(shakeToStop = isChecked))
         }
@@ -272,6 +278,9 @@ class MainActivity : AppCompatActivity() {
 
         if (swFloatingBubble.isChecked != config.showFloatingBubble) {
             swFloatingBubble.isChecked = config.showFloatingBubble
+        }
+        if (swFullScreenCapture.isChecked != config.captureFullScreen) {
+            swFullScreenCapture.isChecked = config.captureFullScreen
         }
         if (swShakeStop.isChecked != config.shakeToStop) {
             swShakeStop.isChecked = config.shakeToStop
@@ -327,7 +336,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun launchScreenCapturePrompt() {
         val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
-        screenCaptureLauncher.launch(mpm.createScreenCaptureIntent())
+        val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && config.captureFullScreen) {
+            // Android 14/15/16: explicitly request default display (Full Screen) so floating overlays & settings are captured!
+            mpm.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
+        } else {
+            mpm.createScreenCaptureIntent()
+        }
+        screenCaptureLauncher.launch(intent)
     }
 
     private fun observeServiceState() {

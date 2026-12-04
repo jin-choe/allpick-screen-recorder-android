@@ -36,7 +36,8 @@ data class RecorderConfig(
     val countdownSec: Int = 3,
     val showFloatingBubble: Boolean = true,
     val shakeToStop: Boolean = false,
-    val stopOnScreenOff: Boolean = true
+    val stopOnScreenOff: Boolean = true,
+    val captureFullScreen: Boolean = true
 )
 
 object RecorderPrefs {
@@ -49,6 +50,7 @@ object RecorderPrefs {
     private const val KEY_FLOATING = "show_floating_bubble"
     private const val KEY_SHAKE = "shake_to_stop"
     private const val KEY_SCREEN_OFF = "stop_on_screen_off"
+    private const val KEY_FULL_SCREEN = "capture_full_screen"
 
     val ALLOWED_FPS = listOf(24, 30, 60)
     val ALLOWED_BITRATE_MBPS = listOf(4, 8, 12, 16)
@@ -67,7 +69,8 @@ object RecorderPrefs {
             countdownSec = countdown,
             showFloatingBubble = p.getBoolean(KEY_FLOATING, true),
             shakeToStop = p.getBoolean(KEY_SHAKE, false),
-            stopOnScreenOff = p.getBoolean(KEY_SCREEN_OFF, true)
+            stopOnScreenOff = p.getBoolean(KEY_SCREEN_OFF, true),
+            captureFullScreen = p.getBoolean(KEY_FULL_SCREEN, true)
         )
     }
 
@@ -84,6 +87,7 @@ object RecorderPrefs {
             .putBoolean(KEY_FLOATING, config.showFloatingBubble)
             .putBoolean(KEY_SHAKE, config.shakeToStop)
             .putBoolean(KEY_SCREEN_OFF, config.stopOnScreenOff)
+            .putBoolean(KEY_FULL_SCREEN, config.captureFullScreen)
             .apply()
     }
 

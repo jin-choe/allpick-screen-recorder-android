@@ -605,6 +605,14 @@
                         android:textStyle="bold" />
 
                     <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/swFullScreenCapture"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="전체 화면 녹화 고정 (플로팅 버튼·오버레이 포함, 권장)"
+                        android:textColor="@color/text_primary"
+                        android:textSize="13.5sp" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
                         android:id="@+id/swFloatingBubble"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -712,7 +720,7 @@
                 android:gravity="center"
                 android:paddingTop="4dp"
                 android:paddingBottom="12dp"
-                android:text="Allpick 무료 화면 녹화기 v1.0.0 · 100% 기기 로컬 저장 (서버 전송 없음)\n공식 사이트: tools.allpick.org/screen-recorder/"
+                android:text="Allpick 무료 화면 녹화기 v1.0.1 · 100% 기기 로컬 저장 (서버 전송 없음)\n공식 사이트: tools.allpick.org/screen-recorder/"
                 android:textColor="@color/text_muted"
                 android:textSize="11.5sp" />
 
