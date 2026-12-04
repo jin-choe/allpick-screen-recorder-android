@@ -1,0 +1,134 @@
+name: Build Android Screen Recorder & Release
+
+on:
+  push:
+    branches: [ "main" ]
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Prepare release signing keystore
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASS: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          KS_PATH="${RUNNER_TEMP}/allpick-recorder-release.p12"
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > "$KS_PATH"
+            echo "ks_path=$KS_PATH" >> $GITHUB_OUTPUT
+            echo "store_pass=$STORE_PASS" >> $GITHUB_OUTPUT
+            echo "key_alias=$KEY_ALIAS" >> $GITHUB_OUTPUT
+            echo "key_pass=$KEY_PASS" >> $GITHUB_OUTPUT
+          else
+            keytool -genkeypair -v \
+              -keystore "$KS_PATH" \
+              -storetype PKCS12 \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -alias allpick_recorder \
+              -storepass allpick2026 \
+              -keypass allpick2026 \
+              -dname "CN=Allpick Screen Recorder, O=Allpick, C=KR"
+            echo "ks_path=$KS_PATH" >> $GITHUB_OUTPUT
+            echo "store_pass=allpick2026" >> $GITHUB_OUTPUT
+            echo "key_alias=allpick_recorder" >> $GITHUB_OUTPUT
+            echo "key_pass=allpick2026" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Run Robolectric Runtime Tests & Build Signed APK/AAB
+        env:
+          RELEASE_KEYSTORE_PATH: ${{ steps.signing.outputs.ks_path }}
+          RELEASE_STORE_PASSWORD: ${{ steps.signing.outputs.store_pass }}
+          RELEASE_KEY_ALIAS: ${{ steps.signing.outputs.key_alias }}
+          RELEASE_KEY_PASSWORD: ${{ steps.signing.outputs.key_pass }}
+        run: |
+          gradle testDebugUnitTest assembleRelease bundleRelease --no-daemon --stacktrace
+
+      - name: Verify Built Release APK Manifest & Signature
+        run: |
+          BUILD_TOOLS_DIR=$(find "${ANDROID_HOME}/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -n 1)
+          echo "Using build-tools: $BUILD_TOOLS_DIR"
+          APK="app/build/outputs/apk/release/app-release.apk"
+
+          MANIFEST_DUMP=$("$BUILD_TOOLS_DIR/aapt2" dump xmltree "$APK" --file AndroidManifest.xml)
+          echo "$MANIFEST_DUMP" | grep -E "FOREGROUND_SERVICE_MEDIA_PROJECTION|ScreenRecordService"
+          if ! echo "$MANIFEST_DUMP" | grep -q "FOREGROUND_SERVICE_MEDIA_PROJECTION"; then
+            echo "ERROR: FOREGROUND_SERVICE_MEDIA_PROJECTION missing from built APK!"
+            exit 1
+          fi
+
+          "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$APK"
+          echo "RELEASE APK MANIFEST & SIGNATURE CHECK PASSED!"
+
+      - name: Package release artifacts & SHA-256
+        id: pkg
+        run: |
+          mkdir -p release-assets
+          TAG="${GITHUB_REF_NAME#v}"
+          if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
+            TAG="1.0.0"
+          fi
+          cp app/build/outputs/apk/release/app-release.apk "release-assets/AllpickScreenRecorder-v${TAG}.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "release-assets/AllpickScreenRecorder-v${TAG}.aab"
+          (cd release-assets && sha256sum * > SHA256SUMS.txt)
+          ls -lh release-assets
+          cat release-assets/SHA256SUMS.txt
+          echo "version=$TAG" >> $GITHUB_OUTPUT
+
+      - name: Upload verified artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: allpick-screen-recorder-android-v${{ steps.pkg.outputs.version }}
+          path: release-assets/*
+
+      - name: Publish GitHub Release on Tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Allpick 무료 화면 녹화기 Android ${{ github.ref_name }} (워터마크·시간제한 없음 · 내부 소리 지원)
+          body: |
+            ## Allpick 무료 화면 녹화기 Android ${{ github.ref_name }}
+
+            안드로이드 전용 **100% 무료 · 워터마크 없음 · 시간 제한 없음 · 무광고** 고화질 화면 녹화기입니다.
+            *(CI 자동 검수 통과: Robolectric 실제 기동 & 1.3배 큰 글꼴 무잘림 테스트 + `aapt2` 매니페스트 검증 + `apksigner` 서명 검증)*
+
+            ### 주요 기능
+            - **고화질 프리셋:** 720p HD / 1080p FHD / 원본 고화질, 24·30·60 FPS, 4~16 Mbps 비트레이트 선택
+            - **4가지 오디오 녹음 모드:** 무음 · 마이크(목소리) · **내부 소리(앱/게임, Android 10+)** · **내부+마이크 동시 녹음**
+            - **Android 14 / 15 / 16 (API 36) 최신 대응:** `FOREGROUND_SERVICE_MEDIA_PROJECTION` 정식 규격, 갤러리(`Movies/AllpickRecorder`) 자동 저장
+            - **편의 제어:** 3/5초 카운트다운 · 플로팅 제어 바(드래그·일시정지·재개·정지·미니 투명 축소) · 상단 알림창 제어 · 흔들어서 정지 · 화면 꺼짐 자동 저장
+            - **앱 내 녹화 보관함:** 바로 재생 · 원탭 YouTube 업로드/공유 · 삭제
+
+            ### 다운로드
+            - **안드로이드 폰 바로 설치용:** `AllpickScreenRecorder-v${{ steps.pkg.outputs.version }}.apk`
+            - **Google Play 스토어 등록용:** `AllpickScreenRecorder-v${{ steps.pkg.outputs.version }}.aab`
+
+            🌐 공식 웹사이트 & PC 웹 녹화기: https://tools.allpick.org/screen-recorder/
+          files: |
+            release-assets/*.apk
+            release-assets/*.aab
+            release-assets/SHA256SUMS.txt

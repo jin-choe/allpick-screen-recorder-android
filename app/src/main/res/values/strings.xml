@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Allpick 화면 녹화기</string>
+    <string name="notif_channel_name">화면 녹화 상태</string>
+    <string name="notif_channel_desc">화면 녹화 진행 상태 및 일시정지/정지 제어 알림</string>
+</resources>

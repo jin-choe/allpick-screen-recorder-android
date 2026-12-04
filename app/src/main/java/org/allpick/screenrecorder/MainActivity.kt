@@ -1,0 +1,525 @@
+package org.allpick.screenrecorder
+
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.media.projection.MediaProjectionManager
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import android.view.Gravity
+import android.view.View
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.lifecycle.lifecycleScope
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.switchmaterial.SwitchMaterial
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var tvStatusBadge: TextView
+    private lateinit var tvTimer: TextView
+    private lateinit var tvStatusHint: TextView
+    private lateinit var btnRecordToggle: MaterialButton
+    private lateinit var btnPauseToggle: MaterialButton
+    private lateinit var btnOverlayPermission: MaterialButton
+
+    private lateinit var btnRes720: MaterialButton
+    private lateinit var btnRes1080: MaterialButton
+    private lateinit var btnResNative: MaterialButton
+
+    private lateinit var btnFps24: MaterialButton
+    private lateinit var btnFps30: MaterialButton
+    private lateinit var btnFps60: MaterialButton
+
+    private lateinit var btnBit4: MaterialButton
+    private lateinit var btnBit8: MaterialButton
+    private lateinit var btnBit12: MaterialButton
+    private lateinit var btnBit16: MaterialButton
+
+    private lateinit var btnAudioMute: MaterialButton
+    private lateinit var btnAudioMic: MaterialButton
+    private lateinit var btnAudioInternal: MaterialButton
+    private lateinit var btnAudioBoth: MaterialButton
+
+    private lateinit var btnCd0: MaterialButton
+    private lateinit var btnCd3: MaterialButton
+    private lateinit var btnCd5: MaterialButton
+
+    private lateinit var swFloatingBubble: SwitchMaterial
+    private lateinit var swShakeStop: SwitchMaterial
+    private lateinit var swScreenOffStop: SwitchMaterial
+
+    private lateinit var tvRecordingsTitle: TextView
+    private lateinit var tvEmptyRecordings: TextView
+    private lateinit var btnRefreshList: MaterialButton
+    private lateinit var recordingsContainer: LinearLayout
+    private lateinit var tvFooterInfo: TextView
+
+    private var config: RecorderConfig = RecorderConfig()
+    private var pendingStartAfterPermissions = false
+
+    private val permissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { _ ->
+        if (pendingStartAfterPermissions) {
+            pendingStartAfterPermissions = false
+            launchScreenCapturePrompt()
+        } else {
+            refreshRecordings()
+        }
+    }
+
+    private val screenCaptureLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK && result.data != null) {
+            val svcIntent = Intent(this, ScreenRecordService::class.java).apply {
+                action = ScreenRecordService.ACTION_START
+                putExtra(ScreenRecordService.EXTRA_RESULT_CODE, result.resultCode)
+                putExtra(ScreenRecordService.EXTRA_RESULT_DATA, result.data)
+            }
+            ContextCompat.startForegroundService(this, svcIntent)
+            // Send app to background smoothly when countdown starts so user is on target screen
+            if (config.countdownSec > 0) {
+                moveTaskToBack(true)
+            }
+        } else {
+            Toast.makeText(this, "화면 녹화 권한이 취소되었습니다.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        bindViews()
+        config = RecorderPrefs.load(this)
+        applyConfigToUi()
+        wireControls()
+        observeServiceState()
+        refreshRecordings()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateOverlayPermissionBanner()
+        refreshRecordings()
+    }
+
+    private fun bindViews() {
+        tvStatusBadge = findViewById(R.id.tvStatusBadge)
+        tvTimer = findViewById(R.id.tvTimer)
+        tvStatusHint = findViewById(R.id.tvStatusHint)
+        btnRecordToggle = findViewById(R.id.btnRecordToggle)
+        btnPauseToggle = findViewById(R.id.btnPauseToggle)
+        btnOverlayPermission = findViewById(R.id.btnOverlayPermission)
+
+        btnRes720 = findViewById(R.id.btnRes720)
+        btnRes1080 = findViewById(R.id.btnRes1080)
+        btnResNative = findViewById(R.id.btnResNative)
+
+        btnFps24 = findViewById(R.id.btnFps24)
+        btnFps30 = findViewById(R.id.btnFps30)
+        btnFps60 = findViewById(R.id.btnFps60)
+
+        btnBit4 = findViewById(R.id.btnBit4)
+        btnBit8 = findViewById(R.id.btnBit8)
+        btnBit12 = findViewById(R.id.btnBit12)
+        btnBit16 = findViewById(R.id.btnBit16)
+
+        btnAudioMute = findViewById(R.id.btnAudioMute)
+        btnAudioMic = findViewById(R.id.btnAudioMic)
+        btnAudioInternal = findViewById(R.id.btnAudioInternal)
+        btnAudioBoth = findViewById(R.id.btnAudioBoth)
+
+        btnCd0 = findViewById(R.id.btnCd0)
+        btnCd3 = findViewById(R.id.btnCd3)
+        btnCd5 = findViewById(R.id.btnCd5)
+
+        swFloatingBubble = findViewById(R.id.swFloatingBubble)
+        swShakeStop = findViewById(R.id.swShakeStop)
+        swScreenOffStop = findViewById(R.id.swScreenOffStop)
+
+        tvRecordingsTitle = findViewById(R.id.tvRecordingsTitle)
+        tvEmptyRecordings = findViewById(R.id.tvEmptyRecordings)
+        btnRefreshList = findViewById(R.id.btnRefreshList)
+        recordingsContainer = findViewById(R.id.recordingsContainer)
+        tvFooterInfo = findViewById(R.id.tvFooterInfo)
+    }
+
+    private fun wireControls() {
+        btnRecordToggle.setOnClickListener {
+            val phase = ScreenRecordService.state.value.phase
+            if (phase == RecordingPhase.IDLE) {
+                requestPermissionsAndStart()
+            } else {
+                startService(Intent(this, ScreenRecordService::class.java).setAction(ScreenRecordService.ACTION_STOP))
+            }
+        }
+
+        btnPauseToggle.setOnClickListener {
+            startService(Intent(this, ScreenRecordService::class.java).setAction(ScreenRecordService.ACTION_TOGGLE_PAUSE))
+        }
+
+        btnOverlayPermission.setOnClickListener {
+            val intent = Intent(
+                Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                Uri.parse("package:$packageName")
+            )
+            try {
+                startActivity(intent)
+            } catch (_: Exception) {
+                Toast.makeText(this, "설정 → 앱 → 다른 앱 위에 표시에서 허용해 주세요.", Toast.LENGTH_LONG).show()
+            }
+        }
+
+        btnRes720.setOnClickListener { updateConfig(config.copy(resolution = ResolutionPreset.HD_720)) }
+        btnRes1080.setOnClickListener { updateConfig(config.copy(resolution = ResolutionPreset.FHD_1080)) }
+        btnResNative.setOnClickListener { updateConfig(config.copy(resolution = ResolutionPreset.NATIVE)) }
+
+        btnFps24.setOnClickListener { updateConfig(config.copy(fps = 24)) }
+        btnFps30.setOnClickListener { updateConfig(config.copy(fps = 30)) }
+        btnFps60.setOnClickListener { updateConfig(config.copy(fps = 60)) }
+
+        btnBit4.setOnClickListener { updateConfig(config.copy(bitrateMbps = 4)) }
+        btnBit8.setOnClickListener { updateConfig(config.copy(bitrateMbps = 8)) }
+        btnBit12.setOnClickListener { updateConfig(config.copy(bitrateMbps = 12)) }
+        btnBit16.setOnClickListener { updateConfig(config.copy(bitrateMbps = 16)) }
+
+        btnAudioMute.setOnClickListener { updateConfig(config.copy(audioMode = AudioMode.MUTE)) }
+        btnAudioMic.setOnClickListener { updateConfig(config.copy(audioMode = AudioMode.MIC)) }
+        btnAudioInternal.setOnClickListener {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                Toast.makeText(this, "내부 오디오 녹음은 Android 10 이상에서 지원됩니다.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            updateConfig(config.copy(audioMode = AudioMode.INTERNAL))
+        }
+        btnAudioBoth.setOnClickListener {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+                Toast.makeText(this, "내부+마이크 동시 녹음은 Android 10 이상에서 지원됩니다.", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            updateConfig(config.copy(audioMode = AudioMode.INTERNAL_AND_MIC))
+        }
+
+        btnCd0.setOnClickListener { updateConfig(config.copy(countdownSec = 0)) }
+        btnCd3.setOnClickListener { updateConfig(config.copy(countdownSec = 3)) }
+        btnCd5.setOnClickListener { updateConfig(config.copy(countdownSec = 5)) }
+
+        swFloatingBubble.setOnCheckedChangeListener { _, isChecked ->
+            updateConfig(config.copy(showFloatingBubble = isChecked))
+            updateOverlayPermissionBanner()
+        }
+        swShakeStop.setOnCheckedChangeListener { _, isChecked ->
+            updateConfig(config.copy(shakeToStop = isChecked))
+        }
+        swScreenOffStop.setOnCheckedChangeListener { _, isChecked ->
+            updateConfig(config.copy(stopOnScreenOff = isChecked))
+        }
+
+        btnRefreshList.setOnClickListener { refreshRecordings() }
+
+        tvFooterInfo.setOnClickListener {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://tools.allpick.org/screen-recorder/")))
+            } catch (_: Exception) {}
+        }
+    }
+
+    private fun updateConfig(newConfig: RecorderConfig) {
+        config = newConfig
+        RecorderPrefs.save(this, config)
+        applyConfigToUi()
+    }
+
+    private fun applyConfigToUi() {
+        styleChoiceButton(btnRes720, config.resolution == ResolutionPreset.HD_720)
+        styleChoiceButton(btnRes1080, config.resolution == ResolutionPreset.FHD_1080)
+        styleChoiceButton(btnResNative, config.resolution == ResolutionPreset.NATIVE)
+
+        styleChoiceButton(btnFps24, config.fps == 24)
+        styleChoiceButton(btnFps30, config.fps == 30)
+        styleChoiceButton(btnFps60, config.fps == 60)
+
+        styleChoiceButton(btnBit4, config.bitrateMbps == 4)
+        styleChoiceButton(btnBit8, config.bitrateMbps == 8)
+        styleChoiceButton(btnBit12, config.bitrateMbps == 12)
+        styleChoiceButton(btnBit16, config.bitrateMbps == 16)
+
+        styleChoiceButton(btnAudioMute, config.audioMode == AudioMode.MUTE)
+        styleChoiceButton(btnAudioMic, config.audioMode == AudioMode.MIC)
+        styleChoiceButton(btnAudioInternal, config.audioMode == AudioMode.INTERNAL)
+        styleChoiceButton(btnAudioBoth, config.audioMode == AudioMode.INTERNAL_AND_MIC)
+
+        styleChoiceButton(btnCd0, config.countdownSec == 0)
+        styleChoiceButton(btnCd3, config.countdownSec == 3)
+        styleChoiceButton(btnCd5, config.countdownSec == 5)
+
+        if (swFloatingBubble.isChecked != config.showFloatingBubble) {
+            swFloatingBubble.isChecked = config.showFloatingBubble
+        }
+        if (swShakeStop.isChecked != config.shakeToStop) {
+            swShakeStop.isChecked = config.shakeToStop
+        }
+        if (swScreenOffStop.isChecked != config.stopOnScreenOff) {
+            swScreenOffStop.isChecked = config.stopOnScreenOff
+        }
+        updateOverlayPermissionBanner()
+    }
+
+    private fun styleChoiceButton(btn: MaterialButton, selected: Boolean) {
+        if (selected) {
+            btn.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#0F172A"))
+            btn.setTextColor(Color.WHITE)
+            btn.strokeColor = ColorStateList.valueOf(Color.parseColor("#0F172A"))
+        } else {
+            btn.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#F8FAFC"))
+            btn.setTextColor(Color.parseColor("#334155"))
+            btn.strokeColor = ColorStateList.valueOf(Color.parseColor("#CBD5E1"))
+        }
+    }
+
+    private fun updateOverlayPermissionBanner() {
+        val needsOverlay = config.showFloatingBubble && !Settings.canDrawOverlays(this)
+        btnOverlayPermission.visibility = if (needsOverlay) View.VISIBLE else View.GONE
+    }
+
+    private fun requestPermissionsAndStart() {
+        val needed = mutableListOf<String>()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                needed.add(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+        if (config.audioMode.needsMicPermission) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                needed.add(Manifest.permission.RECORD_AUDIO)
+            }
+        }
+        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED) {
+                needed.add(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            }
+        }
+
+        if (needed.isNotEmpty()) {
+            pendingStartAfterPermissions = true
+            permissionLauncher.launch(needed.toTypedArray())
+        } else {
+            launchScreenCapturePrompt()
+        }
+    }
+
+    private fun launchScreenCapturePrompt() {
+        val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+        screenCaptureLauncher.launch(mpm.createScreenCaptureIntent())
+    }
+
+    private fun observeServiceState() {
+        lifecycleScope.launch {
+            ScreenRecordService.state.collectLatest { st ->
+                when (st.phase) {
+                    RecordingPhase.IDLE -> {
+                        tvStatusBadge.text = "● 녹화 대기 중"
+                        tvStatusBadge.setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
+                        tvTimer.text = "00:00"
+                        btnRecordToggle.text = "● 화면 녹화 시작"
+                        btnRecordToggle.backgroundTintList = ColorStateList.valueOf(
+                            ContextCompat.getColor(this@MainActivity, R.color.primary_red)
+                        )
+                        btnPauseToggle.visibility = View.GONE
+                        if (st.lastSavedName != null) {
+                            tvStatusHint.text = "최근 저장: ${st.lastSavedName} (아래 보관함에서 바로 유튜브 공유 가능)"
+                            refreshRecordings()
+                        }
+                    }
+                    RecordingPhase.COUNTDOWN -> {
+                        tvStatusBadge.text = "⏱ ${st.countdownSec}초 후 녹화 시작…"
+                        tvStatusBadge.setTextColor(Color.parseColor("#D97706"))
+                        tvTimer.text = "00:0${st.countdownSec}"
+                        btnRecordToggle.text = "✕ 카운트다운 취소"
+                        btnRecordToggle.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#475569"))
+                        btnPauseToggle.visibility = View.GONE
+                    }
+                    RecordingPhase.RECORDING -> {
+                        tvStatusBadge.text = "● 화면 녹화 중"
+                        tvStatusBadge.setTextColor(ContextCompat.getColor(this@MainActivity, R.color.primary_red))
+                        tvTimer.text = RecordingsRepository.formatDuration(st.elapsedMs)
+                        btnRecordToggle.text = "⏹ 녹화 정지 및 저장"
+                        btnRecordToggle.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#0F172A"))
+                        btnPauseToggle.visibility = View.VISIBLE
+                        btnPauseToggle.text = "⏸ 일시정지"
+                    }
+                    RecordingPhase.PAUSED -> {
+                        tvStatusBadge.text = "⏸ 일시정지됨"
+                        tvStatusBadge.setTextColor(Color.parseColor("#D97706"))
+                        tvTimer.text = RecordingsRepository.formatDuration(st.elapsedMs)
+                        btnRecordToggle.text = "⏹ 녹화 정지 및 저장"
+                        btnRecordToggle.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#0F172A"))
+                        btnPauseToggle.visibility = View.VISIBLE
+                        btnPauseToggle.text = "▶ 녹화 재개"
+                    }
+                }
+                if (st.errorMessage != null) {
+                    Toast.makeText(this@MainActivity, st.errorMessage, Toast.LENGTH_LONG).show()
+                    ScreenRecordService.clearTransientMessages()
+                }
+            }
+        }
+    }
+
+    private fun refreshRecordings() {
+        lifecycleScope.launch {
+            val items = withContext(Dispatchers.IO) {
+                RecordingsRepository.loadRecordings(this@MainActivity)
+            }
+            renderRecordingsList(items)
+        }
+    }
+
+    private fun renderRecordingsList(items: List<RecordingItem>) {
+        tvRecordingsTitle.text = "내 녹화 영상 보관함 (${items.size}개)"
+        recordingsContainer.removeAllViews()
+        tvEmptyRecordings.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
+
+        val density = resources.displayMetrics.density
+        fun dp(v: Int): Int = (v * density).toInt()
+
+        for (item in items) {
+            val row = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(12), dp(10), dp(12), dp(10))
+                background = GradientDrawable().apply {
+                    cornerRadius = dp(12).toFloat()
+                    setColor(Color.parseColor("#F8FAFC"))
+                    setStroke(dp(1), Color.parseColor("#E2E8F0"))
+                }
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply {
+                    bottomMargin = dp(8)
+                }
+            }
+
+            val titleTv = TextView(this).apply {
+                text = item.displayName
+                textSize = 13.5f
+                setTextColor(Color.parseColor("#0F172A"))
+                setTypeface(null, android.graphics.Typeface.BOLD)
+            }
+
+            val metaParts = mutableListOf<String>()
+            if (item.durationMs > 0L) metaParts.add(RecordingsRepository.formatDuration(item.durationMs))
+            metaParts.add(RecordingsRepository.formatFileSize(item.sizeBytes))
+            if (item.width > 0 && item.height > 0) metaParts.add("${item.width}×${item.height}")
+            metaParts.add(RecordingsRepository.formatDate(item.dateAddedSec))
+
+            val metaTv = TextView(this).apply {
+                text = metaParts.joinToString(" · ")
+                textSize = 12f
+                setTextColor(Color.parseColor("#64748B"))
+                setPadding(0, dp(2), 0, dp(8))
+            }
+
+            val btnRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+            }
+
+            val playBtn = makeItemButton("▶ 재생", "#0F172A", Color.WHITE) {
+                playRecording(item)
+            }
+            val shareBtn = makeItemButton("유튜브/공유", "#2563EB", Color.WHITE) {
+                shareRecording(item)
+            }
+            val delBtn = makeItemButton("삭제", "#FEE2E2", Color.parseColor("#B91C1C")) {
+                confirmDelete(item)
+            }
+
+            btnRow.addView(playBtn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(6) })
+            btnRow.addView(shareBtn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1.3f).apply { marginEnd = dp(6) })
+            btnRow.addView(delBtn, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 0.8f))
+
+            row.addView(titleTv)
+            row.addView(metaTv)
+            row.addView(btnRow)
+            recordingsContainer.addView(row)
+        }
+    }
+
+    private fun makeItemButton(label: String, bgHex: String, textColor: Int, onClick: () -> Unit): MaterialButton {
+        val density = resources.displayMetrics.density
+        fun dp(v: Int): Int = (v * density).toInt()
+        return MaterialButton(this).apply {
+            text = label
+            textSize = 12f
+            setTextColor(textColor)
+            backgroundTintList = ColorStateList.valueOf(Color.parseColor(bgHex))
+            cornerRadius = dp(8)
+            insetTop = 0
+            insetBottom = 0
+            minHeight = dp(38)
+            minimumHeight = dp(38)
+            includeFontPadding = false
+            setPadding(dp(6), dp(6), dp(6), dp(6))
+            setOnClickListener { onClick() }
+        }
+    }
+
+    private fun playRecording(item: RecordingItem) {
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            setDataAndType(item.uri, "video/mp4")
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        try {
+            startActivity(Intent.createChooser(intent, "동영상 재생 앱 선택"))
+        } catch (_: Exception) {
+            Toast.makeText(this, "동영상을 재생할 앱을 찾을 수 없습니다.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun shareRecording(item: RecordingItem) {
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "video/mp4"
+            putExtra(Intent.EXTRA_STREAM, item.uri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        }
+        try {
+            startActivity(Intent.createChooser(intent, "YouTube 또는 공유할 앱 선택"))
+        } catch (_: Exception) {
+            Toast.makeText(this, "공유할 앱을 찾을 수 없습니다.", Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun confirmDelete(item: RecordingItem) {
+        AlertDialog.Builder(this)
+            .setTitle("녹화 영상 삭제")
+            .setMessage("'${item.displayName}' 영상을 삭제하시겠습니까?")
+            .setNegativeButton("취소", null)
+            .setPositiveButton("삭제") { _, _ ->
+                if (RecordingsRepository.deleteRecording(this, item)) {
+                    Toast.makeText(this, "삭제되었습니다.", Toast.LENGTH_SHORT).show()
+                    refreshRecordings()
+                } else {
+                    Toast.makeText(this, "갤러리 앱에서 삭제해 주세요.", Toast.LENGTH_SHORT).show()
+                }
+            }
+            .show()
+    }
+}

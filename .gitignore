@@ -1,0 +1,13 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+*.aab
+*.apk
+keystore-backup/
+release-assets/
