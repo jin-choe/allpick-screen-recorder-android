@@ -45,18 +45,20 @@ jobs:
             echo "key_alias=$KEY_ALIAS" >> $GITHUB_OUTPUT
             echo "key_pass=$KEY_PASS" >> $GITHUB_OUTPUT
           else
+            EPHEMERAL_PASS=$(openssl rand -hex 16)
+            echo "::add-mask::$EPHEMERAL_PASS"
             keytool -genkeypair -v \
               -keystore "$KS_PATH" \
               -storetype PKCS12 \
               -keyalg RSA -keysize 2048 -validity 10000 \
               -alias allpick_recorder \
-              -storepass allpick2026 \
-              -keypass allpick2026 \
+              -storepass "$EPHEMERAL_PASS" \
+              -keypass "$EPHEMERAL_PASS" \
               -dname "CN=Allpick Screen Recorder, O=Allpick, C=KR"
             echo "ks_path=$KS_PATH" >> $GITHUB_OUTPUT
-            echo "store_pass=allpick2026" >> $GITHUB_OUTPUT
+            echo "store_pass=$EPHEMERAL_PASS" >> $GITHUB_OUTPUT
             echo "key_alias=allpick_recorder" >> $GITHUB_OUTPUT
-            echo "key_pass=allpick2026" >> $GITHUB_OUTPUT
+            echo "key_pass=$EPHEMERAL_PASS" >> $GITHUB_OUTPUT
           fi
 
       - name: Run Robolectric Runtime Tests & Build Signed APK/AAB
@@ -97,7 +99,7 @@ jobs:
           mkdir -p release-assets
           TAG="${GITHUB_REF_NAME#v}"
           if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
-            TAG="1.0.3"
+            TAG="1.0.4"
           fi
           cp app/build/outputs/apk/release/app-release.apk "release-assets/AllpickScreenRecorder-v${TAG}.apk"
           cp app/build/outputs/bundle/release/app-release.aab "release-assets/AllpickScreenRecorder-v${TAG}.aab"
