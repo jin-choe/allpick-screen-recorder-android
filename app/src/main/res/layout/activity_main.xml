@@ -719,12 +719,34 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:paddingTop="4dp"
-                android:paddingBottom="12dp"
-                android:text="Allpick 무료 화면 녹화기 v1.0.1 · 100% 기기 로컬 저장 (서버 전송 없음)\n공식 사이트: tools.allpick.org/screen-recorder/"
+                android:paddingBottom="6dp"
+                android:text="Allpick 무료 화면 녹화기 v1.0.2 · 녹화 영상 100% 기기 로컬 저장\n공식 사이트: tools.allpick.org/screen-recorder/"
                 android:textColor="@color/text_muted"
+                android:textSize="11.5sp" />
+
+            <TextView
+                android:id="@+id/tvPrivacyLink"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingTop="2dp"
+                android:paddingBottom="10dp"
+                android:text="개인정보처리방침 보기"
+                android:textColor="@color/accent_blue"
                 android:textSize="11.5sp" />
 
         </LinearLayout>
     </ScrollView>
+
+    <!-- Bottom AdMob Banner Container -->
+    <FrameLayout
+        android:id="@+id/adBannerContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#F8FAFC"
+        android:foregroundGravity="center"
+        android:minHeight="52dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp" />
 
 </LinearLayout>

@@ -65,6 +65,9 @@ jobs:
           RELEASE_STORE_PASSWORD: ${{ steps.signing.outputs.store_pass }}
           RELEASE_KEY_ALIAS: ${{ steps.signing.outputs.key_alias }}
           RELEASE_KEY_PASSWORD: ${{ steps.signing.outputs.key_pass }}
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+          ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
         run: |
           gradle testDebugUnitTest assembleRelease bundleRelease --no-daemon --stacktrace
 
@@ -75,9 +78,13 @@ jobs:
           APK="app/build/outputs/apk/release/app-release.apk"
 
           MANIFEST_DUMP=$("$BUILD_TOOLS_DIR/aapt2" dump xmltree "$APK" --file AndroidManifest.xml)
-          echo "$MANIFEST_DUMP" | grep -E "FOREGROUND_SERVICE_MEDIA_PROJECTION|ScreenRecordService"
+          echo "$MANIFEST_DUMP" | grep -E "FOREGROUND_SERVICE_MEDIA_PROJECTION|ScreenRecordService|APPLICATION_ID|InterstitialAdActivity"
           if ! echo "$MANIFEST_DUMP" | grep -q "FOREGROUND_SERVICE_MEDIA_PROJECTION"; then
             echo "ERROR: FOREGROUND_SERVICE_MEDIA_PROJECTION missing from built APK!"
+            exit 1
+          fi
+          if ! echo "$MANIFEST_DUMP" | grep -q "com.google.android.gms.ads.APPLICATION_ID"; then
+            echo "ERROR: AdMob APPLICATION_ID missing from built APK!"
             exit 1
           fi
 
@@ -90,7 +97,7 @@ jobs:
           mkdir -p release-assets
           TAG="${GITHUB_REF_NAME#v}"
           if [[ "$GITHUB_REF_TYPE" != "tag" ]]; then
-            TAG="1.0.1"
+            TAG="1.0.2"
           fi
           cp app/build/outputs/apk/release/app-release.apk "release-assets/AllpickScreenRecorder-v${TAG}.apk"
           cp app/build/outputs/bundle/release/app-release.aab "release-assets/AllpickScreenRecorder-v${TAG}.aab"
@@ -113,7 +120,7 @@ jobs:
           body: |
             ## Allpick 무료 화면 녹화기 Android ${{ github.ref_name }}
 
-            안드로이드 전용 **100% 무료 · 워터마크 없음 · 시간 제한 없음 · 무광고** 고화질 화면 녹화기입니다.
+            안드로이드 전용 **100% 무료 · 워터마크 없음 · 시간 제한 없음** 고화질 화면 녹화기입니다.
             *(CI 자동 검수 통과: Robolectric 실제 기동 & 1.3배 큰 글꼴 무잘림 테스트 + `aapt2` 매니페스트 검증 + `apksigner` 서명 검증)*
 
             ### 주요 기능

@@ -14,6 +14,7 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
 import android.view.View
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -22,6 +23,9 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.AdSize
+import com.google.android.gms.ads.AdView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.switchmaterial.SwitchMaterial
 import kotlinx.coroutines.Dispatchers
@@ -70,6 +74,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var btnRefreshList: MaterialButton
     private lateinit var recordingsContainer: LinearLayout
     private lateinit var tvFooterInfo: TextView
+    private lateinit var tvPrivacyLink: TextView
+    private lateinit var adBannerContainer: FrameLayout
+    private var bannerAdView: AdView? = null
 
     private var config: RecorderConfig = RecorderConfig()
     private var pendingStartAfterPermissions = false
@@ -114,12 +121,26 @@ class MainActivity : AppCompatActivity() {
         wireControls()
         observeServiceState()
         refreshRecordings()
+        setupBannerAd()
+        AdManager.preloadInterstitial(this)
     }
 
     override fun onResume() {
         super.onResume()
+        bannerAdView?.resume()
         updateOverlayPermissionBanner()
         refreshRecordings()
+    }
+
+    override fun onPause() {
+        bannerAdView?.pause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        bannerAdView?.destroy()
+        bannerAdView = null
+        super.onDestroy()
     }
 
     private fun bindViews() {
@@ -162,6 +183,8 @@ class MainActivity : AppCompatActivity() {
         btnRefreshList = findViewById(R.id.btnRefreshList)
         recordingsContainer = findViewById(R.id.recordingsContainer)
         tvFooterInfo = findViewById(R.id.tvFooterInfo)
+        tvPrivacyLink = findViewById(R.id.tvPrivacyLink)
+        adBannerContainer = findViewById(R.id.adBannerContainer)
     }
 
     private fun wireControls() {
@@ -244,6 +267,28 @@ class MainActivity : AppCompatActivity() {
             try {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://tools.allpick.org/screen-recorder/")))
             } catch (_: Exception) {}
+        }
+
+        tvPrivacyLink.setOnClickListener {
+            try {
+                startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://allpick.org/allpick-screen-recorder-privacy-policy/")))
+            } catch (_: Exception) {}
+        }
+    }
+
+    private fun setupBannerAd() {
+        if (BuildConfig.ADMOB_BANNER_ID.isBlank()) return
+        try {
+            val adView = AdView(this).apply {
+                adUnitId = BuildConfig.ADMOB_BANNER_ID
+                setAdSize(AdSize.BANNER)
+            }
+            adBannerContainer.removeAllViews()
+            adBannerContainer.addView(adView)
+            adView.loadAd(AdRequest.Builder().build())
+            bannerAdView = adView
+        } catch (_: Throwable) {
+            // Keep UI usable even if AdMob/WebView fails on a restricted device
         }
     }
 

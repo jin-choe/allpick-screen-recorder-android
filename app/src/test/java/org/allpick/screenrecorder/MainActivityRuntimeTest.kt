@@ -17,8 +17,31 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w360dp-h800dp-xhdpi")
+@Config(sdk = [34], application = AllpickRecorderApp::class, qualifiers = "w360dp-h800dp-xhdpi")
 class MainActivityRuntimeTest {
+
+    @Test
+    fun manifestContainsValidAdMobApplicationId() {
+        val ctx = ApplicationProvider.getApplicationContext<AllpickRecorderApp>()
+        val appInfo = ctx.packageManager.getApplicationInfo(
+            ctx.packageName,
+            PackageManager.GET_META_DATA
+        )
+        val appId = appInfo.metaData?.getString("com.google.android.gms.ads.APPLICATION_ID")
+        assertNotNull("APPLICATION_ID metadata must not be null", appId)
+        assertTrue(
+            "APPLICATION_ID must start with ca-app-pub-, got: '$appId'",
+            appId!!.startsWith("ca-app-pub-")
+        )
+        assertTrue(
+            "BuildConfig.ADMOB_BANNER_ID must start with ca-app-pub-",
+            BuildConfig.ADMOB_BANNER_ID.startsWith("ca-app-pub-")
+        )
+        assertTrue(
+            "BuildConfig.ADMOB_INTERSTITIAL_ID must start with ca-app-pub-",
+            BuildConfig.ADMOB_INTERSTITIAL_ID.startsWith("ca-app-pub-")
+        )
+    }
 
     @Test
     fun manifestDeclaresMediaProjectionForegroundServiceAndPermissions() {
@@ -28,6 +51,8 @@ class MainActivityRuntimeTest {
             PackageManager.GET_PERMISSIONS or PackageManager.GET_SERVICES
         )
         val perms = pkgInfo.requestedPermissions?.toSet().orEmpty()
+        assertTrue(perms.contains("android.permission.INTERNET"))
+        assertTrue(perms.contains("com.google.android.gms.permission.AD_ID"))
         assertTrue(perms.contains("android.permission.FOREGROUND_SERVICE"))
         assertTrue(perms.contains("android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"))
         assertTrue(perms.contains("android.permission.FOREGROUND_SERVICE_MICROPHONE"))
@@ -64,6 +89,8 @@ class MainActivityRuntimeTest {
         assertNotNull(btnBit12)
         assertNotNull(btnAudioBoth)
         assertNotNull(btnCd5)
+        assertNotNull(activity.findViewById(R.id.adBannerContainer))
+        assertNotNull(activity.findViewById(R.id.tvPrivacyLink))
 
         btnRes720.performClick()
         btnFps60.performClick()

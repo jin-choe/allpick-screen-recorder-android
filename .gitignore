@@ -11,3 +11,4 @@ local.properties
 *.apk
 keystore-backup/
 release-assets/
+play-store-assets/

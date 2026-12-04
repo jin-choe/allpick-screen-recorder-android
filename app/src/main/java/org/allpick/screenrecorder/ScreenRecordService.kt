@@ -586,6 +586,10 @@ class ScreenRecordService : Service(), SensorEventListener {
             Toast.makeText(this, "녹화 저장 완료! ($currentFileName)", Toast.LENGTH_LONG).show()
         }
 
+        if (wasRecording && savedUri != null) {
+            AdManager.triggerAfterRecordingSaved(this)
+        }
+
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
