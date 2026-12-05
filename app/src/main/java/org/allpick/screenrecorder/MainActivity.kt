@@ -253,7 +253,16 @@ class MainActivity : AppCompatActivity() {
             updateOverlayPermissionBanner()
         }
         swFullScreenCapture.setOnCheckedChangeListener { _, isChecked ->
+            val changed = config.captureFullScreen != isChecked
             updateConfig(config.copy(captureFullScreen = isChecked))
+            if (changed) {
+                val msg = if (isChecked) {
+                    "전체 화면 녹화 고정 ON ('앱 하나만 녹화'를 쓰려면 이 스위치를 끄세요)"
+                } else {
+                    "전체 화면 녹화 고정 OFF (녹화 시작 시 '앱 하나 공유'도 선택 가능합니다)"
+                }
+                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+            }
         }
         swShakeStop.setOnCheckedChangeListener { _, isChecked ->
             updateConfig(config.copy(shakeToStop = isChecked))
@@ -384,6 +393,11 @@ class MainActivity : AppCompatActivity() {
         val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
         val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && config.captureFullScreen) {
             // Android 14/15/16: explicitly request default display (Full Screen) so floating overlays & settings are captured!
+            Toast.makeText(
+                this,
+                "전체 화면 녹화 고정 중 · '앱 하나만 녹화'를 원하면 메인 화면에서 '전체 화면 녹화 고정'을 꺼주세요.",
+                Toast.LENGTH_LONG
+            ).show()
             mpm.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
         } else {
             mpm.createScreenCaptureIntent()

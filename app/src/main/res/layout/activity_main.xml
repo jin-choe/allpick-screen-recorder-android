@@ -612,6 +612,16 @@
                         android:textColor="@color/text_primary"
                         android:textSize="13.5sp" />
 
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="-2dp"
+                        android:layout_marginBottom="8dp"
+                        android:lineSpacingExtra="2dp"
+                        android:text="💡 '앱 하나만 녹화'를 사용하려면 위 '전체 화면 녹화 고정' 스위치를 꺼주세요. (켜져 있으면 권한 창에 '앱 하나 공유 - 지원되지 않음'으로 표시되며, 그대로 시작하면 전체 화면이 정상 녹화됩니다.)"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11.5sp" />
+
                     <com.google.android.material.switchmaterial.SwitchMaterial
                         android:id="@+id/swFloatingBubble"
                         android:layout_width="match_parent"
