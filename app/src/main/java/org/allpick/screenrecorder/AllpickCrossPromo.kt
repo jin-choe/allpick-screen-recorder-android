@@ -142,14 +142,14 @@ object AllpickCrossPromo {
         }
 
         val titleTv = TextView(activity).apply {
-            text = "Allpick 다른 무료 앱"
+            text = activity.getString(R.string.cross_promo_title)
             setTextColor(Color.parseColor("#0F172A"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             setTypeface(typeface, Typeface.BOLD)
             includeFontPadding = false
         }
         val subTv = TextView(activity).apply {
-            text = "Google Play에서 바로 다운로드하세요"
+            text = activity.getString(R.string.cross_promo_subtitle)
             setTextColor(Color.parseColor("#64748B"))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
             setPadding(0, dp(2), 0, dp(10))
@@ -223,7 +223,7 @@ object AllpickCrossPromo {
             }
 
             val ctaTv = TextView(activity).apply {
-                text = "Google Play 받기 →"
+                text = activity.getString(R.string.cross_promo_cta)
                 setTextColor(Color.WHITE)
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.5f)
                 setTypeface(typeface, Typeface.BOLD)

@@ -1,6 +1,119 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">화면 녹화기</string>
-    <string name="notif_channel_name">화면 녹화 상태</string>
-    <string name="notif_channel_desc">화면 녹화 진행 상태 및 일시정지/정지 제어 알림</string>
+    <string name="app_name">Screen Recorder</string>
+    <string name="notif_channel_name">Screen Recording Status</string>
+    <string name="notif_channel_desc">Screen recording progress and pause/stop controls</string>
+
+    <!-- Header & Language -->
+    <string name="header_title">Allpick Free Screen Recorder</string>
+    <string name="header_subtitle">No watermark · No time limit · Internal audio &amp; mic</string>
+    <string name="lang_dialog_title">Select Language</string>
+    <string name="lang_button_desc">Change language</string>
+
+    <!-- Primary Record Control Card -->
+    <string name="status_idle">● Ready to Record</string>
+    <string name="status_recording">● Recording Screen</string>
+    <string name="status_paused">⏸ Paused</string>
+    <string name="status_countdown">⏱ Starting in %1$ds…</string>
+    <string name="status_hint_default">Saved to: Gallery → Movies/AllpickRecorder (HD MP4)</string>
+    <string name="status_hint_last_saved">Last saved: %1$s (Share directly to YouTube below)</string>
+    <string name="btn_record_start">● Start Screen Recording</string>
+    <string name="btn_record_stop">⏹ Stop &amp; Save Recording</string>
+    <string name="btn_cancel_countdown">✕ Cancel Countdown</string>
+    <string name="btn_pause">⏸ Pause</string>
+    <string name="btn_resume">▶ Resume Recording</string>
+    <string name="btn_overlay_permission">Enable Floating Controls (Display over other apps)</string>
+
+    <!-- Video & Audio Quality Settings Card -->
+    <string name="section_quality_audio">Video &amp; Audio Settings</string>
+    <string name="label_resolution">Resolution</string>
+    <string name="res_720p">720p HD</string>
+    <string name="res_1080p">1080p FHD</string>
+    <string name="res_native">Original HD</string>
+
+    <string name="label_fps">Frame Rate (FPS)</string>
+    <string name="fps_24">24 fps</string>
+    <string name="fps_30">30 fps</string>
+    <string name="fps_60">60 fps</string>
+
+    <string name="label_bitrate">Bitrate (Sharpness)</string>
+    <string name="bitrate_4m">4M</string>
+    <string name="bitrate_8m">8M</string>
+    <string name="bitrate_12m">12M</string>
+    <string name="bitrate_16m">16M</string>
+
+    <string name="label_audio_source">Audio Source (Android 10+ Internal Audio)</string>
+    <string name="audio_mute">Mute</string>
+    <string name="audio_mic">Mic (Voice)</string>
+    <string name="audio_internal">Internal (Apps/Games)</string>
+    <string name="audio_both">Internal + Mic</string>
+
+    <string name="label_countdown">Start Countdown</string>
+    <string name="countdown_instant">Instant</string>
+    <string name="countdown_3s">3 sec</string>
+    <string name="countdown_5s">5 sec</string>
+
+    <!-- Control Options Card -->
+    <string name="section_controls">Control Options</string>
+    <string name="switch_fullscreen_capture">Record full screen only (includes floating controls &amp; overlays, recommended)</string>
+    <string name="notice_single_app_capture">💡 To use \"Record a single app\", turn off \"Record full screen only\" above. (While ON, the permission dialog shows \"Share a single app - Not supported\"; starting as-is records the full screen normally.)</string>
+    <string name="switch_floating_bubble">Show floating control bar (Pause · Stop · Minimize)</string>
+    <string name="switch_shake_stop">Shake phone to stop recording</string>
+    <string name="switch_screen_off_stop">Auto-save &amp; stop when screen turns off</string>
+
+    <!-- Recordings Library Card -->
+    <string name="recordings_title_initial">My Recordings (0)</string>
+    <string name="recordings_title_format">My Recordings (%1$d)</string>
+    <string name="btn_refresh">Refresh</string>
+    <string name="recordings_empty">No recordings yet.\nTap [● Start Screen Recording] above to record your first video!</string>
+    <string name="btn_play">▶ Play</string>
+    <string name="btn_share">YouTube / Share</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_cancel">Cancel</string>
+
+    <!-- Footer -->
+    <string name="footer_info_format">Allpick Screen Recorder v%1$s · Videos saved 100%% locally on device\nOfficial site: tools.allpick.org/screen-recorder/</string>
+    <string name="privacy_policy_link">View Privacy Policy</string>
+
+    <!-- MainActivity Toasts & Dialogs -->
+    <string name="toast_capture_cancelled">Screen recording permission was cancelled.</string>
+    <string name="toast_overlay_settings_hint">Please allow in Settings → Apps → Display over other apps.</string>
+    <string name="toast_internal_audio_requires_q">Internal audio recording requires Android 10 or higher.</string>
+    <string name="toast_both_audio_requires_q">Simultaneous internal &amp; mic recording requires Android 10 or higher.</string>
+    <string name="toast_fullscreen_on">Record full screen only ON (Turn off this switch to record a single app)</string>
+    <string name="toast_fullscreen_off">Record full screen only OFF (You can also choose \"Share a single app\" when starting)</string>
+    <string name="toast_fullscreen_prompt_notice">Full-screen recording locked · To record a single app, turn off \"Record full screen only\" on the main screen.</string>
+    <string name="chooser_play_video">Choose video player</string>
+    <string name="toast_no_video_player">No app found to play this video.</string>
+    <string name="chooser_share_video">Share to YouTube or another app</string>
+    <string name="toast_no_share_app">No app found to share this video.</string>
+    <string name="dialog_delete_title">Delete Recording</string>
+    <string name="dialog_delete_message">Delete \'%1$s\'?</string>
+    <string name="toast_deleted">Deleted.</string>
+    <string name="toast_delete_in_gallery">Please delete this video in your Gallery app.</string>
+
+    <!-- ScreenRecordService Notifications & Messages -->
+    <string name="error_no_capture_permission_data">Screen capture permission data is missing.</string>
+    <string name="notif_preparing_title">Preparing screen recording…</string>
+    <string name="notif_preparing_text">Allpick Screen Recorder is running</string>
+    <string name="error_capture_session_failed">Could not start screen capture session.</string>
+    <string name="error_start_failed">Recording start error: %1$s</string>
+    <string name="error_check_permissions">Please check permissions</string>
+    <string name="notif_recording_title_detail">● Recording (%1$d×%2$d · %3$dfps)</string>
+    <string name="notif_recording_text">Pause or stop from this notification.</string>
+    <string name="error_encoder_failed">Recording encoder error: %1$s</string>
+    <string name="error_retry_720p">Please try again at 720p / 30fps.</string>
+    <string name="error_mediastore_create_failed">Failed to create MediaStore file</string>
+    <string name="error_open_fd_failed">Failed to open file descriptor</string>
+    <string name="notif_paused_title">⏸ Recording Paused (%1$s)</string>
+    <string name="notif_paused_text">Choose Resume or Stop.</string>
+    <string name="toast_recording_saved">Recording saved! (%1$s)</string>
+    <string name="toast_countdown">Recording starts in %1$ds…</string>
+    <string name="notif_action_resume">▶ Resume</string>
+    <string name="notif_action_stop">⏹ Stop</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">More Free Apps by Allpick</string>
+    <string name="cross_promo_subtitle">Download directly from Google Play</string>
+    <string name="cross_promo_cta">Get on Google Play →</string>
 </resources>

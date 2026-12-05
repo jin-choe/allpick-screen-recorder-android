@@ -35,6 +35,10 @@ import kotlinx.coroutines.withContext
 
 class MainActivity : AppCompatActivity() {
 
+    private lateinit var headerContainer: LinearLayout
+    private lateinit var mainScrollView: View
+    private lateinit var btnLanguage: MaterialButton
+
     private lateinit var tvStatusBadge: TextView
     private lateinit var tvTimer: TextView
     private lateinit var tvStatusHint: TextView
@@ -107,15 +111,23 @@ class MainActivity : AppCompatActivity() {
                 moveTaskToBack(true)
             }
         } else {
-            Toast.makeText(this, "화면 녹화 권한이 취소되었습니다.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.toast_capture_cancelled, Toast.LENGTH_SHORT).show()
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        SystemBarsHelper.enableEdgeToEdge(
+            activity = this,
+            isLightStatusBarBackground = false,
+            isLightNavBarBackground = true
+        )
         setContentView(R.layout.activity_main)
 
         bindViews()
+        applyWindowInsets()
+        tvFooterInfo.text = getString(R.string.footer_info_format, BuildConfig.VERSION_NAME)
+        updateLanguageButtonLabel()
         config = RecorderPrefs.load(this)
         applyConfigToUi()
         wireControls()
@@ -129,6 +141,7 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         bannerAdView?.resume()
+        updateLanguageButtonLabel()
         updateOverlayPermissionBanner()
         refreshRecordings()
     }
@@ -145,6 +158,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun bindViews() {
+        headerContainer = findViewById(R.id.headerContainer)
+        mainScrollView = findViewById(R.id.mainScrollView)
+        btnLanguage = findViewById(R.id.btnLanguage)
+
         tvStatusBadge = findViewById(R.id.tvStatusBadge)
         tvTimer = findViewById(R.id.tvTimer)
         tvStatusHint = findViewById(R.id.tvStatusHint)
@@ -188,7 +205,41 @@ class MainActivity : AppCompatActivity() {
         adBannerContainer = findViewById(R.id.adBannerContainer)
     }
 
+    private fun applyWindowInsets() {
+        SystemBarsHelper.applySystemBarPadding(
+            view = headerContainer,
+            applyLeft = true,
+            applyTop = true,
+            applyRight = true,
+            applyBottom = false
+        )
+        SystemBarsHelper.applySystemBarPadding(
+            view = mainScrollView,
+            applyLeft = true,
+            applyTop = false,
+            applyRight = true,
+            applyBottom = false
+        )
+        SystemBarsHelper.applySystemBarPadding(
+            view = adBannerContainer,
+            applyLeft = true,
+            applyTop = false,
+            applyRight = true,
+            applyBottom = true
+        )
+    }
+
+    private fun updateLanguageButtonLabel() {
+        btnLanguage.text = LocaleHelper.formatButtonLabel(this)
+    }
+
     private fun wireControls() {
+        btnLanguage.setOnClickListener {
+            LocaleHelper.showLanguagePicker(this) {
+                updateLanguageButtonLabel()
+            }
+        }
+
         btnRecordToggle.setOnClickListener {
             val phase = ScreenRecordService.state.value.phase
             if (phase == RecordingPhase.IDLE) {
@@ -210,7 +261,7 @@ class MainActivity : AppCompatActivity() {
             try {
                 startActivity(intent)
             } catch (_: Exception) {
-                Toast.makeText(this, "설정 → 앱 → 다른 앱 위에 표시에서 허용해 주세요.", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, R.string.toast_overlay_settings_hint, Toast.LENGTH_LONG).show()
             }
         }
 
@@ -231,14 +282,14 @@ class MainActivity : AppCompatActivity() {
         btnAudioMic.setOnClickListener { updateConfig(config.copy(audioMode = AudioMode.MIC)) }
         btnAudioInternal.setOnClickListener {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-                Toast.makeText(this, "내부 오디오 녹음은 Android 10 이상에서 지원됩니다.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.toast_internal_audio_requires_q, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             updateConfig(config.copy(audioMode = AudioMode.INTERNAL))
         }
         btnAudioBoth.setOnClickListener {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-                Toast.makeText(this, "내부+마이크 동시 녹음은 Android 10 이상에서 지원됩니다.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.toast_both_audio_requires_q, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             updateConfig(config.copy(audioMode = AudioMode.INTERNAL_AND_MIC))
@@ -256,12 +307,12 @@ class MainActivity : AppCompatActivity() {
             val changed = config.captureFullScreen != isChecked
             updateConfig(config.copy(captureFullScreen = isChecked))
             if (changed) {
-                val msg = if (isChecked) {
-                    "전체 화면 녹화 고정 ON ('앱 하나만 녹화'를 쓰려면 이 스위치를 끄세요)"
+                val msgRes = if (isChecked) {
+                    R.string.toast_fullscreen_on
                 } else {
-                    "전체 화면 녹화 고정 OFF (녹화 시작 시 '앱 하나 공유'도 선택 가능합니다)"
+                    R.string.toast_fullscreen_off
                 }
-                Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, msgRes, Toast.LENGTH_SHORT).show()
             }
         }
         swShakeStop.setOnCheckedChangeListener { _, isChecked ->
@@ -395,7 +446,7 @@ class MainActivity : AppCompatActivity() {
             // Android 14/15/16: explicitly request default display (Full Screen) so floating overlays & settings are captured!
             Toast.makeText(
                 this,
-                "전체 화면 녹화 고정 중 · '앱 하나만 녹화'를 원하면 메인 화면에서 '전체 화면 녹화 고정'을 꺼주세요.",
+                R.string.toast_fullscreen_prompt_notice,
                 Toast.LENGTH_LONG
             ).show()
             mpm.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
@@ -410,44 +461,46 @@ class MainActivity : AppCompatActivity() {
             ScreenRecordService.state.collectLatest { st ->
                 when (st.phase) {
                     RecordingPhase.IDLE -> {
-                        tvStatusBadge.text = "● 녹화 대기 중"
+                        tvStatusBadge.text = getString(R.string.status_idle)
                         tvStatusBadge.setTextColor(ContextCompat.getColor(this@MainActivity, R.color.text_primary))
                         tvTimer.text = "00:00"
-                        btnRecordToggle.text = "● 화면 녹화 시작"
+                        btnRecordToggle.text = getString(R.string.btn_record_start)
                         btnRecordToggle.backgroundTintList = ColorStateList.valueOf(
                             ContextCompat.getColor(this@MainActivity, R.color.primary_red)
                         )
                         btnPauseToggle.visibility = View.GONE
                         if (st.lastSavedName != null) {
-                            tvStatusHint.text = "최근 저장: ${st.lastSavedName} (아래 보관함에서 바로 유튜브 공유 가능)"
+                            tvStatusHint.text = getString(R.string.status_hint_last_saved, st.lastSavedName)
                             refreshRecordings()
+                        } else {
+                            tvStatusHint.text = getString(R.string.status_hint_default)
                         }
                     }
                     RecordingPhase.COUNTDOWN -> {
-                        tvStatusBadge.text = "⏱ ${st.countdownSec}초 후 녹화 시작…"
+                        tvStatusBadge.text = getString(R.string.status_countdown, st.countdownSec)
                         tvStatusBadge.setTextColor(Color.parseColor("#D97706"))
                         tvTimer.text = "00:0${st.countdownSec}"
-                        btnRecordToggle.text = "✕ 카운트다운 취소"
+                        btnRecordToggle.text = getString(R.string.btn_cancel_countdown)
                         btnRecordToggle.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#475569"))
                         btnPauseToggle.visibility = View.GONE
                     }
                     RecordingPhase.RECORDING -> {
-                        tvStatusBadge.text = "● 화면 녹화 중"
+                        tvStatusBadge.text = getString(R.string.status_recording)
                         tvStatusBadge.setTextColor(ContextCompat.getColor(this@MainActivity, R.color.primary_red))
                         tvTimer.text = RecordingsRepository.formatDuration(st.elapsedMs)
-                        btnRecordToggle.text = "⏹ 녹화 정지 및 저장"
+                        btnRecordToggle.text = getString(R.string.btn_record_stop)
                         btnRecordToggle.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#0F172A"))
                         btnPauseToggle.visibility = View.VISIBLE
-                        btnPauseToggle.text = "⏸ 일시정지"
+                        btnPauseToggle.text = getString(R.string.btn_pause)
                     }
                     RecordingPhase.PAUSED -> {
-                        tvStatusBadge.text = "⏸ 일시정지됨"
+                        tvStatusBadge.text = getString(R.string.status_paused)
                         tvStatusBadge.setTextColor(Color.parseColor("#D97706"))
                         tvTimer.text = RecordingsRepository.formatDuration(st.elapsedMs)
-                        btnRecordToggle.text = "⏹ 녹화 정지 및 저장"
+                        btnRecordToggle.text = getString(R.string.btn_record_stop)
                         btnRecordToggle.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#0F172A"))
                         btnPauseToggle.visibility = View.VISIBLE
-                        btnPauseToggle.text = "▶ 녹화 재개"
+                        btnPauseToggle.text = getString(R.string.btn_resume)
                     }
                 }
                 if (st.errorMessage != null) {
@@ -468,7 +521,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun renderRecordingsList(items: List<RecordingItem>) {
-        tvRecordingsTitle.text = "내 녹화 영상 보관함 (${items.size}개)"
+        tvRecordingsTitle.text = getString(R.string.recordings_title_format, items.size)
         recordingsContainer.removeAllViews()
         tvEmptyRecordings.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
 
@@ -517,13 +570,13 @@ class MainActivity : AppCompatActivity() {
                 gravity = Gravity.CENTER_VERTICAL
             }
 
-            val playBtn = makeItemButton("▶ 재생", "#0F172A", Color.WHITE) {
+            val playBtn = makeItemButton(getString(R.string.btn_play), "#0F172A", Color.WHITE) {
                 playRecording(item)
             }
-            val shareBtn = makeItemButton("유튜브/공유", "#2563EB", Color.WHITE) {
+            val shareBtn = makeItemButton(getString(R.string.btn_share), "#2563EB", Color.WHITE) {
                 shareRecording(item)
             }
-            val delBtn = makeItemButton("삭제", "#FEE2E2", Color.parseColor("#B91C1C")) {
+            val delBtn = makeItemButton(getString(R.string.btn_delete), "#FEE2E2", Color.parseColor("#B91C1C")) {
                 confirmDelete(item)
             }
 
@@ -543,6 +596,7 @@ class MainActivity : AppCompatActivity() {
         fun dp(v: Int): Int = (v * density).toInt()
         return MaterialButton(this).apply {
             text = label
+            isAllCaps = false
             textSize = 12f
             setTextColor(textColor)
             backgroundTintList = ColorStateList.valueOf(Color.parseColor(bgHex))
@@ -563,9 +617,9 @@ class MainActivity : AppCompatActivity() {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         try {
-            startActivity(Intent.createChooser(intent, "동영상 재생 앱 선택"))
+            startActivity(Intent.createChooser(intent, getString(R.string.chooser_play_video)))
         } catch (_: Exception) {
-            Toast.makeText(this, "동영상을 재생할 앱을 찾을 수 없습니다.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.toast_no_video_player, Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -576,23 +630,23 @@ class MainActivity : AppCompatActivity() {
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
         try {
-            startActivity(Intent.createChooser(intent, "YouTube 또는 공유할 앱 선택"))
+            startActivity(Intent.createChooser(intent, getString(R.string.chooser_share_video)))
         } catch (_: Exception) {
-            Toast.makeText(this, "공유할 앱을 찾을 수 없습니다.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, R.string.toast_no_share_app, Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun confirmDelete(item: RecordingItem) {
         AlertDialog.Builder(this)
-            .setTitle("녹화 영상 삭제")
-            .setMessage("'${item.displayName}' 영상을 삭제하시겠습니까?")
-            .setNegativeButton("취소", null)
-            .setPositiveButton("삭제") { _, _ ->
+            .setTitle(R.string.dialog_delete_title)
+            .setMessage(getString(R.string.dialog_delete_message, item.displayName))
+            .setNegativeButton(R.string.btn_cancel, null)
+            .setPositiveButton(R.string.btn_delete) { _, _ ->
                 if (RecordingsRepository.deleteRecording(this, item)) {
-                    Toast.makeText(this, "삭제되었습니다.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, R.string.toast_deleted, Toast.LENGTH_SHORT).show()
                     refreshRecordings()
                 } else {
-                    Toast.makeText(this, "갤러리 앱에서 삭제해 주세요.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, R.string.toast_delete_in_gallery, Toast.LENGTH_SHORT).show()
                 }
             }
             .show()

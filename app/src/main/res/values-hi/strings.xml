@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">स्क्रीन रिकॉर्डर</string>
+    <string name="notif_channel_name">स्क्रीन रिकॉर्डिंग स्थिति</string>
+    <string name="notif_channel_desc">स्क्रीन रिकॉर्डिंग प्रगति और पॉज़/स्टॉप नियंत्रण सूचना</string>
+
+    <!-- Header & Language -->
+    <string name="header_title">Allpick मुफ्त स्क्रीन रिकॉर्डर</string>
+    <string name="header_subtitle">कोई वॉटरमार्क नहीं · कोई समय सीमा नहीं · आंतरिक ऑडियो व माइक</string>
+    <string name="lang_dialog_title">भाषा चुनें</string>
+    <string name="lang_button_desc">भाषा बदलें</string>
+
+    <!-- Primary Record Control Card -->
+    <string name="status_idle">● रिकॉर्डिंग के लिए तैयार</string>
+    <string name="status_recording">● स्क्रीन रिकॉर्ड हो रही है</string>
+    <string name="status_paused">⏸ पॉज़ किया गया</string>
+    <string name="status_countdown">⏱ %1$d सेकंड में रिकॉर्डिंग शुरू…</string>
+    <string name="status_hint_default">सेव स्थान: गैलरी → Movies/AllpickRecorder (HD MP4)</string>
+    <string name="status_hint_last_saved">अंतिम सेव: %1$s (नीचे लाइब्रेरी से सीधे YouTube पर शेयर करें)</string>
+    <string name="btn_record_start">● स्क्रीन रिकॉर्डिंग शुरू करें</string>
+    <string name="btn_record_stop">⏹ रिकॉर्डिंग रोकें और सेव करें</string>
+    <string name="btn_cancel_countdown">✕ उल्टी गिनती रद्द करें</string>
+    <string name="btn_pause">⏸ पॉज़ करें</string>
+    <string name="btn_resume">▶ रिकॉर्डिंग फिर शुरू करें</string>
+    <string name="btn_overlay_permission">फ़्लोटिंग कंट्रोल अनुमति चालू करें (अन्य ऐप्स के ऊपर दिखाएं)</string>
+
+    <!-- Video & Audio Quality Settings Card -->
+    <string name="section_quality_audio">वीडियो और ऑडियो सेटिंग्स</string>
+    <string name="label_resolution">रिज़ॉल्यूशन</string>
+    <string name="res_720p">720p HD</string>
+    <string name="res_1080p">1080p FHD</string>
+    <string name="res_native">मूल HD</string>
+
+    <string name="label_fps">फ़्रेम दर (FPS)</string>
+    <string name="fps_24">24 fps</string>
+    <string name="fps_30">30 fps</string>
+    <string name="fps_60">60 fps</string>
+
+    <string name="label_bitrate">बिटरेट (स्पष्टता)</string>
+    <string name="bitrate_4m">4M</string>
+    <string name="bitrate_8m">8M</string>
+    <string name="bitrate_12m">12M</string>
+    <string name="bitrate_16m">16M</string>
+
+    <string name="label_audio_source">ऑडियो स्रोत (Android 10+ आंतरिक ऑडियो)</string>
+    <string name="audio_mute">म्यूट</string>
+    <string name="audio_mic">माइक (आवाज़)</string>
+    <string name="audio_internal">आंतरिक (ऐप्स/गेम्स)</string>
+    <string name="audio_both">आंतरिक + माइक</string>
+
+    <string name="label_countdown">शुरू करने की उल्टी गिनती</string>
+    <string name="countdown_instant">तुरंत</string>
+    <string name="countdown_3s">3 सेकंड</string>
+    <string name="countdown_5s">5 सेकंड</string>
+
+    <!-- Control Options Card -->
+    <string name="section_controls">सुविधाजनक नियंत्रण विकल्प</string>
+    <string name="switch_fullscreen_capture">केवल पूर्ण स्क्रीन रिकॉर्ड करें (फ़्लोटिंग कंट्रोल और ओवरले सहित, अनुशंसित)</string>
+    <string name="notice_single_app_capture">💡 \"केवल एक ऐप रिकॉर्ड करें\" उपयोग करने के लिए ऊपर दिया गया \"केवल पूर्ण स्क्रीन रिकॉर्ड करें\" स्विच बंद करें। (चालू रहने पर अनुमति संवाद में \"एक ऐप शेयर करें - समर्थित नहीं\" दिखता है, और वैसे ही शुरू करने पर पूरी स्क्रीन सामान्य रूप से रिकॉर्ड होती है।)</string>
+    <string name="switch_floating_bubble">फ़्लोटिंग कंट्रोल बार दिखाएं (पॉज़ · स्टॉप · मिनिमाइज़)</string>
+    <string name="switch_shake_stop">रिकॉर्डिंग रोकने के लिए फ़ोन हिलाएं</string>
+    <string name="switch_screen_off_stop">स्क्रीन बंद होने पर ऑटो-सेव और स्टॉप करें</string>
+
+    <!-- Recordings Library Card -->
+    <string name="recordings_title_initial">मेरी रिकॉर्डिंग्स (0)</string>
+    <string name="recordings_title_format">मेरी रिकॉर्डिंग्स (%1$d)</string>
+    <string name="btn_refresh">रिफ़्रेश</string>
+    <string name="recordings_empty">अभी तक कोई रिकॉर्डिंग नहीं है।\nअपना पहला वीडियो रिकॉर्ड करने के लिए ऊपर [● स्क्रीन रिकॉर्डिंग शुरू करें] टैप करें!</string>
+    <string name="btn_play">▶ चलाएं</string>
+    <string name="btn_share">YouTube / शेयर</string>
+    <string name="btn_delete">हटाएं</string>
+    <string name="btn_cancel">रद्द करें</string>
+
+    <!-- Footer -->
+    <string name="footer_info_format">Allpick स्क्रीन रिकॉर्डर v%1$s · वीडियो 100%% डिवाइस पर स्थानीय रूप से सेव\nआधिकारिक साइट: tools.allpick.org/screen-recorder/</string>
+    <string name="privacy_policy_link">गोपनीयता नीति देखें</string>
+
+    <!-- MainActivity Toasts & Dialogs -->
+    <string name="toast_capture_cancelled">स्क्रीन रिकॉर्डिंग अनुमति रद्द कर दी गई।</string>
+    <string name="toast_overlay_settings_hint">कृपया सेटिंग्स → ऐप्स → अन्य ऐप्स के ऊपर दिखाएं में अनुमति दें।</string>
+    <string name="toast_internal_audio_requires_q">आंतरिक ऑडियो रिकॉर्डिंग के लिए Android 10 या उससे ऊपर का संस्करण आवश्यक है।</string>
+    <string name="toast_both_audio_requires_q">आंतरिक ऑडियो और माइक एक साथ रिकॉर्ड करने के लिए Android 10 या ऊपर का संस्करण आवश्यक है।</string>
+    <string name="toast_fullscreen_on">केवल पूर्ण स्क्रीन रिकॉर्ड करें: चालू (एक ऐप रिकॉर्ड करने के लिए इस स्विच को बंद करें)</string>
+    <string name="toast_fullscreen_off">केवल पूर्ण स्क्रीन रिकॉर्ड करें: बंद (शुरू करते समय अब आप \"एक ऐप शेयर करें\" भी चुन सकते हैं)</string>
+    <string name="toast_fullscreen_prompt_notice">पूर्ण स्क्रीन मोड चालू है · एक ऐप रिकॉर्ड करने के लिए मुख्य स्क्रीन पर \"केवल पूर्ण स्क्रीन रिकॉर्ड करें\" बंद करें।</string>
+    <string name="chooser_play_video">वीडियो प्लेयर चुनें</string>
+    <string name="toast_no_video_player">इस वीडियो को चलाने के लिए कोई ऐप नहीं मिला।</string>
+    <string name="chooser_share_video">YouTube या किसी अन्य ऐप पर शेयर करें</string>
+    <string name="toast_no_share_app">शेयर करने के लिए कोई ऐप नहीं मिला।</string>
+    <string name="dialog_delete_title">रिकॉर्डिंग हटाएं</string>
+    <string name="dialog_delete_message">क्या आप \'%1$s\' को हटाना चाहते हैं?</string>
+    <string name="toast_deleted">हटा दिया गया।</string>
+    <string name="toast_delete_in_gallery">कृपया इसे अपने गैलरी ऐप से हटाएं।</string>
+
+    <!-- ScreenRecordService Notifications & Messages -->
+    <string name="error_no_capture_permission_data">स्क्रीन कैप्चर अनुमति डेटा उपलब्ध नहीं है।</string>
+    <string name="notif_preparing_title">स्क्रीन रिकॉर्डिंग तैयार की जा रही है…</string>
+    <string name="notif_preparing_text">Allpick स्क्रीन रिकॉर्डर चल रहा है</string>
+    <string name="error_capture_session_failed">स्क्रीन कैप्चर सत्र शुरू नहीं हो सका।</string>
+    <string name="error_start_failed">रिकॉर्डिंग शुरू करने में त्रुटि: %1$s</string>
+    <string name="error_check_permissions">कृपया अनुमतियां जांचें</string>
+    <string name="notif_recording_title_detail">● रिकॉर्ड हो रहा है (%1$d×%2$d · %3$dfps)</string>
+    <string name="notif_recording_text">इस सूचना से पॉज़ या स्टॉप कर सकते हैं।</string>
+    <string name="error_encoder_failed">रिकॉर्डिंग एन्कोडर त्रुटि: %1$s</string>
+    <string name="error_retry_720p">कृपया 720p/30fps पर पुनः प्रयास करें।</string>
+    <string name="error_mediastore_create_failed">MediaStore फ़ाइल बनाने में विफल</string>
+    <string name="error_open_fd_failed">फ़ाइल डिस्क्रिप्टर खोलने में विफल</string>
+    <string name="notif_paused_title">⏸ रिकॉर्डिंग पॉज़ (%1$s)</string>
+    <string name="notif_paused_text">फिर शुरू करें या रोकें चुनें।</string>
+    <string name="toast_recording_saved">रिकॉर्डिंग सेव हो गई! (%1$s)</string>
+    <string name="toast_countdown">%1$d सेकंड में रिकॉर्डिंग शुरू…</string>
+    <string name="notif_action_resume">▶ फिर शुरू करें</string>
+    <string name="notif_action_stop">⏹ रोकें</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">Allpick के अन्य मुफ्त ऐप्स</string>
+    <string name="cross_promo_subtitle">Google Play से सीधे डाउनलोड करें</string>
+    <string name="cross_promo_cta">Google Play से पाएं →</string>
+</resources>

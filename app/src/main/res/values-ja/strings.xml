@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">画面録画</string>
+    <string name="notif_channel_name">画面録画ステータス</string>
+    <string name="notif_channel_desc">画面録画の進行状況と一時停止・停止操作の通知</string>
+
+    <!-- Header & Language -->
+    <string name="header_title">Allpick 無料画面録画</string>
+    <string name="header_subtitle">透かしなし · 時間無制限 · 内部音声＆マイク対応</string>
+    <string name="lang_dialog_title">言語を選択</string>
+    <string name="lang_button_desc">言語を変更</string>
+
+    <!-- Primary Record Control Card -->
+    <string name="status_idle">● 録画待機中</string>
+    <string name="status_recording">● 画面録画中</string>
+    <string name="status_paused">⏸ 一時停止中</string>
+    <string name="status_countdown">⏱ %1$d秒後に録画開始…</string>
+    <string name="status_hint_default">保存先: ギャラリー → Movies/AllpickRecorder (高画質MP4)</string>
+    <string name="status_hint_last_saved">最近の保存: %1$s（下のライブラリからYouTubeへ直接共有可能）</string>
+    <string name="btn_record_start">● 画面録画を開始</string>
+    <string name="btn_record_stop">⏹ 録画を停止して保存</string>
+    <string name="btn_cancel_countdown">✕ カウントダウンをキャンセル</string>
+    <string name="btn_pause">⏸ 一時停止</string>
+    <string name="btn_resume">▶ 録画を再開</string>
+    <string name="btn_overlay_permission">フローティング操作ボタンを有効にする（他のアプリの上に表示）</string>
+
+    <!-- Video & Audio Quality Settings Card -->
+    <string name="section_quality_audio">画質・オーディオ設定</string>
+    <string name="label_resolution">解像度</string>
+    <string name="res_720p">720p HD</string>
+    <string name="res_1080p">1080p FHD</string>
+    <string name="res_native">オリジナル高画質</string>
+
+    <string name="label_fps">フレームレート (FPS)</string>
+    <string name="fps_24">24 fps</string>
+    <string name="fps_30">30 fps</string>
+    <string name="fps_60">60 fps</string>
+
+    <string name="label_bitrate">ビットレート（鮮明度）</string>
+    <string name="bitrate_4m">4M</string>
+    <string name="bitrate_8m">8M</string>
+    <string name="bitrate_12m">12M</string>
+    <string name="bitrate_16m">16M</string>
+
+    <string name="label_audio_source">音声ソース（Android 10+ 内部音声対応）</string>
+    <string name="audio_mute">ミュート</string>
+    <string name="audio_mic">マイク（音声）</string>
+    <string name="audio_internal">内部音声（アプリ/ゲーム）</string>
+    <string name="audio_both">内部音声 + マイク</string>
+
+    <string name="label_countdown">開始カウントダウン</string>
+    <string name="countdown_instant">すぐ開始</string>
+    <string name="countdown_3s">3秒後</string>
+    <string name="countdown_5s">5秒後</string>
+
+    <!-- Control Options Card -->
+    <string name="section_controls">便利な操作オプション</string>
+    <string name="switch_fullscreen_capture">全画面録画を固定（フローティング操作・オーバーレイ含む、推奨）</string>
+    <string name="notice_single_app_capture">💡「1つのアプリのみ録画」を使うには、上の「全画面録画を固定」スイッチをオフにしてください。（オンのままでは権限画面に「1つのアプリを共有 - 非対応」と表示されますが、そのまま開始すれば全画面が正常に録画されます。）</string>
+    <string name="switch_floating_bubble">フローティング操作バーを表示（一時停止・停止・最小化）</string>
+    <string name="switch_shake_stop">スマホを振って録画を停止</string>
+    <string name="switch_screen_off_stop">画面オフ時に自動保存して停止</string>
+
+    <!-- Recordings Library Card -->
+    <string name="recordings_title_initial">録画ライブラリ（0件）</string>
+    <string name="recordings_title_format">録画ライブラリ（%1$d件）</string>
+    <string name="btn_refresh">更新</string>
+    <string name="recordings_empty">まだ録画された動画がありません。\n上の [● 画面録画を開始] を押して最初の動画を録画しましょう！</string>
+    <string name="btn_play">▶ 再生</string>
+    <string name="btn_share">YouTube / 共有</string>
+    <string name="btn_delete">削除</string>
+    <string name="btn_cancel">キャンセル</string>
+
+    <!-- Footer -->
+    <string name="footer_info_format">Allpick 画面録画 v%1$s · 録画動画は端末に100%%ローカル保存\n公式サイト: tools.allpick.org/screen-recorder/</string>
+    <string name="privacy_policy_link">プライバシーポリシーを見る</string>
+
+    <!-- MainActivity Toasts & Dialogs -->
+    <string name="toast_capture_cancelled">画面録画の権限がキャンセルされました。</string>
+    <string name="toast_overlay_settings_hint">設定 → アプリ → 他のアプリの上に表示 から許可してください。</string>
+    <string name="toast_internal_audio_requires_q">内部音声の録画は Android 10 以上で対応しています。</string>
+    <string name="toast_both_audio_requires_q">内部音声＋マイク同時録画は Android 10 以上で対応しています。</string>
+    <string name="toast_fullscreen_on">全画面録画の固定 ON（「1つのアプリのみ録画」を使うにはオフにしてください）</string>
+    <string name="toast_fullscreen_off">全画面録画の固定 OFF（録画開始時に「1つのアプリを共有」も選択できます）</string>
+    <string name="toast_fullscreen_prompt_notice">全画面録画を固定中 ·「1つのアプリのみ録画」を使うにはメイン画面で「全画面録画を固定」をオフにしてください。</string>
+    <string name="chooser_play_video">動画再生アプリを選択</string>
+    <string name="toast_no_video_player">動画を再生できるアプリが見つかりません。</string>
+    <string name="chooser_share_video">YouTube または共有先アプリを選択</string>
+    <string name="toast_no_share_app">共有できるアプリが見つかりません。</string>
+    <string name="dialog_delete_title">録画動画を削除</string>
+    <string name="dialog_delete_message">「%1$s」を削除しますか？</string>
+    <string name="toast_deleted">削除しました。</string>
+    <string name="toast_delete_in_gallery">ギャラリーアプリから削除してください。</string>
+
+    <!-- ScreenRecordService Notifications & Messages -->
+    <string name="error_no_capture_permission_data">画面録画の権限データがありません。</string>
+    <string name="notif_preparing_title">画面録画を準備中…</string>
+    <string name="notif_preparing_text">Allpick 画面録画を実行中</string>
+    <string name="error_capture_session_failed">画面キャプチャセッションを開始できませんでした。</string>
+    <string name="error_start_failed">録画開始エラー: %1$s</string>
+    <string name="error_check_permissions">権限を確認してください</string>
+    <string name="notif_recording_title_detail">● 画面録画中 (%1$d×%2$d · %3$dfps)</string>
+    <string name="notif_recording_text">通知から一時停止または停止できます。</string>
+    <string name="error_encoder_failed">録画エンコーダーエラー: %1$s</string>
+    <string name="error_retry_720p">720p/30fps でもう一度お試しください。</string>
+    <string name="error_mediastore_create_failed">MediaStore ファイルの作成に失敗しました</string>
+    <string name="error_open_fd_failed">ファイル記述子を開けませんでした</string>
+    <string name="notif_paused_title">⏸ 録画一時停止中 (%1$s)</string>
+    <string name="notif_paused_text">再開または停止を選択してください。</string>
+    <string name="toast_recording_saved">録画を保存しました！（%1$s）</string>
+    <string name="toast_countdown">録画開始まであと%1$d秒…</string>
+    <string name="notif_action_resume">▶ 再開</string>
+    <string name="notif_action_stop">⏹ 録画停止</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">Allpick のその他の無料アプリ</string>
+    <string name="cross_promo_subtitle">Google Play から今すぐダウンロード</string>
+    <string name="cross_promo_cta">Google Play で入手 →</string>
+</resources>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">屏幕录制</string>
+    <string name="notif_channel_name">屏幕录制状态</string>
+    <string name="notif_channel_desc">屏幕录制进度及暂停/停止控制通知</string>
+
+    <!-- Header & Language -->
+    <string name="header_title">Allpick 免费屏幕录制</string>
+    <string name="header_subtitle">无水印 · 无时长限制 · 支持内部音频与麦克风</string>
+    <string name="lang_dialog_title">选择语言</string>
+    <string name="lang_button_desc">切换语言</string>
+
+    <!-- Primary Record Control Card -->
+    <string name="status_idle">● 准备录制</string>
+    <string name="status_recording">● 正在录制屏幕</string>
+    <string name="status_paused">⏸ 已暂停</string>
+    <string name="status_countdown">⏱ %1$d 秒后开始录制…</string>
+    <string name="status_hint_default">保存位置：相册 → Movies/AllpickRecorder (高清 MP4)</string>
+    <string name="status_hint_last_saved">最近保存：%1$s（可在下方视频库直接分享至 YouTube）</string>
+    <string name="btn_record_start">● 开始屏幕录制</string>
+    <string name="btn_record_stop">⏹ 停止并保存录制</string>
+    <string name="btn_cancel_countdown">✕ 取消倒计时</string>
+    <string name="btn_pause">⏸ 暂停</string>
+    <string name="btn_resume">▶ 继续录制</string>
+    <string name="btn_overlay_permission">开启悬浮控制栏权限（显示在其他应用上层）</string>
+
+    <!-- Video & Audio Quality Settings Card -->
+    <string name="section_quality_audio">画质与音频设置</string>
+    <string name="label_resolution">分辨率</string>
+    <string name="res_720p">720p HD</string>
+    <string name="res_1080p">1080p FHD</string>
+    <string name="res_native">原画超清</string>
+
+    <string name="label_fps">帧率 (FPS)</string>
+    <string name="fps_24">24 fps</string>
+    <string name="fps_30">30 fps</string>
+    <string name="fps_60">60 fps</string>
+
+    <string name="label_bitrate">码率（清晰度）</string>
+    <string name="bitrate_4m">4M</string>
+    <string name="bitrate_8m">8M</string>
+    <string name="bitrate_12m">12M</string>
+    <string name="bitrate_16m">16M</string>
+
+    <string name="label_audio_source">音频来源（Android 10+ 支持内部音频）</string>
+    <string name="audio_mute">静音</string>
+    <string name="audio_mic">麦克风（人声）</string>
+    <string name="audio_internal">内部音频（应用/游戏）</string>
+    <string name="audio_both">内部音频 + 麦克风</string>
+
+    <string name="label_countdown">开始倒计时</string>
+    <string name="countdown_instant">立即开始</string>
+    <string name="countdown_3s">3 秒后</string>
+    <string name="countdown_5s">5 秒后</string>
+
+    <!-- Control Options Card -->
+    <string name="section_controls">便捷控制选项</string>
+    <string name="switch_fullscreen_capture">固定录制全屏（含悬浮按钮与覆盖层，推荐）</string>
+    <string name="notice_single_app_capture">💡 如需使用“仅录制单个应用”，请先关闭上方的“固定录制全屏”开关。（开启时，系统权限弹窗会显示“共享单个应用 - 不支持”，直接开始即可正常录制全屏。）</string>
+    <string name="switch_floating_bubble">显示悬浮控制栏（暂停 · 停止 · 最小化）</string>
+    <string name="switch_shake_stop">摇晃手机停止录制</string>
+    <string name="switch_screen_off_stop">息屏时自动保存并停止</string>
+
+    <!-- Recordings Library Card -->
+    <string name="recordings_title_initial">我的录制视频库（0 个）</string>
+    <string name="recordings_title_format">我的录制视频库（%1$d 个）</string>
+    <string name="btn_refresh">刷新</string>
+    <string name="recordings_empty">还没有录制的视频。\n点击上方 [● 开始屏幕录制] 按钮录制您的第一个视频吧！</string>
+    <string name="btn_play">▶ 播放</string>
+    <string name="btn_share">YouTube / 分享</string>
+    <string name="btn_delete">删除</string>
+    <string name="btn_cancel">取消</string>
+
+    <!-- Footer -->
+    <string name="footer_info_format">Allpick 屏幕录制 v%1$s · 视频 100%% 保存在本地设备\n官方网站：tools.allpick.org/screen-recorder/</string>
+    <string name="privacy_policy_link">查看隐私政策</string>
+
+    <!-- MainActivity Toasts & Dialogs -->
+    <string name="toast_capture_cancelled">已取消屏幕录制权限。</string>
+    <string name="toast_overlay_settings_hint">请在 设置 → 应用 → 显示在其他应用上层 中允许此权限。</string>
+    <string name="toast_internal_audio_requires_q">内部音频录制需要 Android 10 及以上版本。</string>
+    <string name="toast_both_audio_requires_q">同时录制内部音频与麦克风需要 Android 10 及以上版本。</string>
+    <string name="toast_fullscreen_on">固定录制全屏：已开启（如需录制单个应用，请关闭此开关）</string>
+    <string name="toast_fullscreen_off">固定录制全屏：已关闭（开始录制时也可选择“共享单个应用”）</string>
+    <string name="toast_fullscreen_prompt_notice">已固定录制全屏 · 如需录制单个应用，请在主界面关闭“固定录制全屏”。</string>
+    <string name="chooser_play_video">选择视频播放应用</string>
+    <string name="toast_no_video_player">未找到可播放此视频的应用。</string>
+    <string name="chooser_share_video">分享至 YouTube 或其他应用</string>
+    <string name="toast_no_share_app">未找到可分享的应用。</string>
+    <string name="dialog_delete_title">删除录制视频</string>
+    <string name="dialog_delete_message">确定要删除“%1$s”吗？</string>
+    <string name="toast_deleted">已删除。</string>
+    <string name="toast_delete_in_gallery">请在相册应用中删除此视频。</string>
+
+    <!-- ScreenRecordService Notifications & Messages -->
+    <string name="error_no_capture_permission_data">缺少屏幕录制权限数据。</string>
+    <string name="notif_preparing_title">正在准备屏幕录制…</string>
+    <string name="notif_preparing_text">Allpick 屏幕录制运行中</string>
+    <string name="error_capture_session_failed">无法启动屏幕捕获会话。</string>
+    <string name="error_start_failed">启动录制出错：%1$s</string>
+    <string name="error_check_permissions">请检查权限</string>
+    <string name="notif_recording_title_detail">● 正在录制 (%1$d×%2$d · %3$dfps)</string>
+    <string name="notif_recording_text">可在通知栏中暂停或停止录制。</string>
+    <string name="error_encoder_failed">录制编码器错误：%1$s</string>
+    <string name="error_retry_720p">请尝试切换到 720p/30fps 后重试。</string>
+    <string name="error_mediastore_create_failed">创建 MediaStore 文件失败</string>
+    <string name="error_open_fd_failed">打开文件描述符失败</string>
+    <string name="notif_paused_title">⏸ 录制已暂停 (%1$s)</string>
+    <string name="notif_paused_text">请选择继续或停止。</string>
+    <string name="toast_recording_saved">录制已保存！（%1$s）</string>
+    <string name="toast_countdown">将在 %1$d 秒后开始录制…</string>
+    <string name="notif_action_resume">▶ 继续</string>
+    <string name="notif_action_stop">⏹ 停止录制</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">Allpick 更多免费应用</string>
+    <string name="cross_promo_subtitle">在 Google Play 直接免费下载</string>
+    <string name="cross_promo_cta">前往 Google Play 下载 →</string>
+</resources>

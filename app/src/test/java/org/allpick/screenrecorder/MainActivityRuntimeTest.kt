@@ -1,9 +1,14 @@
 package org.allpick.screenrecorder
 
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
+import android.widget.TextView
+import androidx.core.graphics.Insets
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -15,6 +20,7 @@ import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
+import java.util.Locale
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = AllpickRecorderApp::class, qualifiers = "w360dp-h800dp-xhdpi")
@@ -69,6 +75,145 @@ class MainActivityRuntimeTest {
     @Test
     fun mainActivityLaunchesPersistsControlsAndNoButtonClipsAtLargeFontScale() {
         RuntimeEnvironment.setFontScale(1.3f)
+        try {
+            val controller = Robolectric.buildActivity(MainActivity::class.java)
+                .create()
+                .start()
+                .resume()
+                .visible()
+            val activity = controller.get()
+
+            val btnRecord = activity.findViewById<Button>(R.id.btnRecordToggle)
+            val btnRes720 = activity.findViewById<Button>(R.id.btnRes720)
+            val btnFps60 = activity.findViewById<Button>(R.id.btnFps60)
+            val btnBit12 = activity.findViewById<Button>(R.id.btnBit12)
+            val btnAudioBoth = activity.findViewById<Button>(R.id.btnAudioBoth)
+            val btnCd5 = activity.findViewById<Button>(R.id.btnCd5)
+            val btnLanguage = activity.findViewById<Button>(R.id.btnLanguage)
+
+            assertNotNull(btnRecord)
+            assertNotNull(btnRes720)
+            assertNotNull(btnFps60)
+            assertNotNull(btnBit12)
+            assertNotNull(btnAudioBoth)
+            assertNotNull(btnCd5)
+            assertNotNull(btnLanguage)
+            assertNotNull(activity.findViewById(R.id.adBannerContainer))
+            assertNotNull(activity.findViewById(R.id.tvPrivacyLink))
+
+            btnRes720.performClick()
+            btnFps60.performClick()
+            btnBit12.performClick()
+            btnAudioBoth.performClick()
+            btnCd5.performClick()
+
+            val saved = RecorderPrefs.load(activity)
+            assertEquals(ResolutionPreset.HD_720, saved.resolution)
+            assertEquals(60, saved.fps)
+            assertEquals(12, saved.bitrateMbps)
+            assertEquals(AudioMode.INTERNAL_AND_MIC, saved.audioMode)
+            assertEquals(5, saved.countdownSec)
+
+            // Measure & layout at narrow 360dp phone width with 1.3x font scale
+            val root = activity.findViewById<ViewGroup>(android.R.id.content)
+            val widthSpec = View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY)
+            val heightSpec = View.MeasureSpec.makeMeasureSpec(2800, View.MeasureSpec.EXACTLY)
+            root.measure(widthSpec, heightSpec)
+            root.layout(0, 0, 720, 2800)
+
+            val allButtons = mutableListOf<Button>()
+            collectButtons(root, allButtons)
+            assertTrue("Expected at least 18 buttons in MainActivity", allButtons.size >= 18)
+
+            for (btn in allButtons) {
+                if (btn.visibility != View.VISIBLE) continue
+                assertEquals(
+                    "Button '${btn.text}' must use WRAP_CONTENT height to prevent clipping",
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    btn.layoutParams.height
+                )
+                val layout = btn.layout
+                if (layout != null) {
+                    val needed = layout.height + btn.totalPaddingTop + btn.totalPaddingBottom
+                    assertTrue(
+                        "Button '${btn.text}' clipped vertically! measured=${btn.measuredHeight} < needed=$needed",
+                        btn.measuredHeight >= needed
+                    )
+                }
+            }
+
+            controller.pause().stop().destroy()
+        } finally {
+            RuntimeEnvironment.setFontScale(1.0f)
+        }
+    }
+
+    @Test
+    fun allFiveLocalesLoadStringsAndLaunchMainActivityCleanly() {
+        val expectedTags = listOf("en", "ko", "zh", "ja", "hi")
+        assertEquals(expectedTags, LocaleHelper.SUPPORTED_LANGUAGES.map { it.tag })
+
+        val seenTitles = mutableSetOf<String>()
+        val seenNotices = mutableSetOf<String>()
+        val app = ApplicationProvider.getApplicationContext<AllpickRecorderApp>()
+
+        try {
+            for (lang in LocaleHelper.SUPPORTED_LANGUAGES) {
+                // Verify resource configuration context for each locale formats every parameterized string cleanly
+                val cfg = Configuration(app.resources.configuration).apply {
+                    setLocale(Locale.forLanguageTag(lang.tag))
+                }
+                val localizedCtx = app.createConfigurationContext(cfg)
+                val title = localizedCtx.getString(R.string.header_title)
+                val notice = localizedCtx.getString(R.string.notice_single_app_capture)
+                assertFalse("header_title blank for ${lang.tag}", title.isBlank())
+                assertFalse("notice_single_app_capture blank for ${lang.tag}", notice.isBlank())
+                seenTitles.add(title)
+                seenNotices.add(notice)
+
+                // Verify all formatted strings resolve cleanly without IllegalFormatException
+                assertTrue(localizedCtx.getString(R.string.status_countdown, 3).contains("3"))
+                assertTrue(localizedCtx.getString(R.string.status_hint_last_saved, "rec.mp4").contains("rec.mp4"))
+                assertTrue(localizedCtx.getString(R.string.recordings_title_format, 4).contains("4"))
+                val footer = localizedCtx.getString(R.string.footer_info_format, BuildConfig.VERSION_NAME)
+                assertTrue("Footer must contain version for ${lang.tag}", footer.contains(BuildConfig.VERSION_NAME))
+                assertTrue("Footer must contain 100% for ${lang.tag}", footer.contains("100%"))
+                assertTrue(localizedCtx.getString(R.string.dialog_delete_message, "clip.mp4").contains("clip.mp4"))
+                assertTrue(localizedCtx.getString(R.string.error_start_failed, "denied").contains("denied"))
+                assertTrue(localizedCtx.getString(R.string.error_encoder_failed, "codec").contains("codec"))
+                assertTrue(localizedCtx.getString(R.string.notif_recording_title_detail, 1080, 1920, 30).contains("1080"))
+                assertTrue(localizedCtx.getString(R.string.notif_paused_title, "00:15").contains("00:15"))
+                assertTrue(localizedCtx.getString(R.string.toast_recording_saved, "clip.mp4").contains("clip.mp4"))
+                assertTrue(localizedCtx.getString(R.string.toast_countdown, 5).contains("5"))
+
+                // Launch MainActivity under this locale qualifier
+                RuntimeEnvironment.setQualifiers("${lang.tag}-w360dp-h800dp-xhdpi")
+                val controller = Robolectric.buildActivity(MainActivity::class.java)
+                    .create()
+                    .start()
+                    .resume()
+                    .visible()
+                val activity = controller.get()
+
+                val btnLanguage = activity.findViewById<Button>(R.id.btnLanguage)
+                val tvHeaderTitle = activity.findViewById<TextView>(R.id.tvHeaderTitle)
+                val tvSingleAppNotice = activity.findViewById<TextView>(R.id.tvSingleAppNotice)
+                assertEquals("🌐 ${lang.shortLabel}", btnLanguage.text.toString())
+                assertEquals(title, tvHeaderTitle.text.toString())
+                assertEquals(notice, tvSingleAppNotice.text.toString())
+
+                controller.pause().stop().destroy()
+            }
+        } finally {
+            RuntimeEnvironment.setQualifiers("en-w360dp-h800dp-xhdpi")
+        }
+
+        assertEquals("All 5 locales must provide distinct header titles", 5, seenTitles.size)
+        assertEquals("All 5 locales must provide distinct single-app notices", 5, seenNotices.size)
+    }
+
+    @Test
+    fun windowInsetsPaddingAppliesWithoutCompounding() {
         val controller = Robolectric.buildActivity(MainActivity::class.java)
             .create()
             .start()
@@ -76,62 +221,62 @@ class MainActivityRuntimeTest {
             .visible()
         val activity = controller.get()
 
-        val btnRecord = activity.findViewById<Button>(R.id.btnRecordToggle)
-        val btnRes720 = activity.findViewById<Button>(R.id.btnRes720)
-        val btnFps60 = activity.findViewById<Button>(R.id.btnFps60)
-        val btnBit12 = activity.findViewById<Button>(R.id.btnBit12)
-        val btnAudioBoth = activity.findViewById<Button>(R.id.btnAudioBoth)
-        val btnCd5 = activity.findViewById<Button>(R.id.btnCd5)
+        val header = activity.findViewById<View>(R.id.headerContainer)
+        val scroll = activity.findViewById<View>(R.id.mainScrollView)
+        val adBanner = activity.findViewById<View>(R.id.adBannerContainer)
 
-        assertNotNull(btnRecord)
-        assertNotNull(btnRes720)
-        assertNotNull(btnFps60)
-        assertNotNull(btnBit12)
-        assertNotNull(btnAudioBoth)
-        assertNotNull(btnCd5)
-        assertNotNull(activity.findViewById(R.id.adBannerContainer))
-        assertNotNull(activity.findViewById(R.id.tvPrivacyLink))
+        val baseHeaderLeft = header.paddingLeft
+        val baseHeaderTop = header.paddingTop
+        val baseHeaderRight = header.paddingRight
+        val baseHeaderBottom = header.paddingBottom
 
-        btnRes720.performClick()
-        btnFps60.performClick()
-        btnBit12.performClick()
-        btnAudioBoth.performClick()
-        btnCd5.performClick()
+        val baseScrollLeft = scroll.paddingLeft
+        val baseScrollRight = scroll.paddingRight
 
-        val saved = RecorderPrefs.load(activity)
-        assertEquals(ResolutionPreset.HD_720, saved.resolution)
-        assertEquals(60, saved.fps)
-        assertEquals(12, saved.bitrateMbps)
-        assertEquals(AudioMode.INTERNAL_AND_MIC, saved.audioMode)
-        assertEquals(5, saved.countdownSec)
+        val baseBannerLeft = adBanner.paddingLeft
+        val baseBannerTop = adBanner.paddingTop
+        val baseBannerRight = adBanner.paddingRight
+        val baseBannerBottom = adBanner.paddingBottom
 
-        // Measure & layout at narrow 360dp phone width with 1.3x font scale
-        val root = activity.findViewById<ViewGroup>(android.R.id.content)
-        val widthSpec = View.MeasureSpec.makeMeasureSpec(720, View.MeasureSpec.EXACTLY)
-        val heightSpec = View.MeasureSpec.makeMeasureSpec(2800, View.MeasureSpec.EXACTLY)
-        root.measure(widthSpec, heightSpec)
-        root.layout(0, 0, 720, 2800)
+        val insets = WindowInsetsCompat.Builder()
+            .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.of(12, 84, 16, 72))
+            .build()
 
-        val allButtons = mutableListOf<Button>()
-        collectButtons(root, allButtons)
-        assertTrue("Expected at least 18 buttons in MainActivity", allButtons.size >= 18)
+        // First dispatch
+        ViewCompat.dispatchApplyWindowInsets(header, insets)
+        ViewCompat.dispatchApplyWindowInsets(scroll, insets)
+        ViewCompat.dispatchApplyWindowInsets(adBanner, insets)
 
-        for (btn in allButtons) {
-            if (btn.visibility != View.VISIBLE) continue
-            assertEquals(
-                "Button '${btn.text}' must use WRAP_CONTENT height to prevent clipping",
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                btn.layoutParams.height
-            )
-            val layout = btn.layout
-            if (layout != null) {
-                val needed = layout.height + btn.totalPaddingTop + btn.totalPaddingBottom
-                assertTrue(
-                    "Button '${btn.text}' clipped vertically! measured=${btn.measuredHeight} < needed=$needed",
-                    btn.measuredHeight >= needed
-                )
-            }
-        }
+        assertEquals(baseHeaderLeft + 12, header.paddingLeft)
+        assertEquals(baseHeaderTop + 84, header.paddingTop)
+        assertEquals(baseHeaderRight + 16, header.paddingRight)
+        assertEquals(baseHeaderBottom, header.paddingBottom)
+
+        assertEquals(baseScrollLeft + 12, scroll.paddingLeft)
+        assertEquals(baseScrollRight + 16, scroll.paddingRight)
+
+        assertEquals(baseBannerLeft + 12, adBanner.paddingLeft)
+        assertEquals(baseBannerTop, adBanner.paddingTop)
+        assertEquals(baseBannerRight + 16, adBanner.paddingRight)
+        assertEquals(baseBannerBottom + 72, adBanner.paddingBottom)
+
+        // Second dispatch with identical insets must NOT compound padding
+        ViewCompat.dispatchApplyWindowInsets(header, insets)
+        ViewCompat.dispatchApplyWindowInsets(scroll, insets)
+        ViewCompat.dispatchApplyWindowInsets(adBanner, insets)
+
+        assertEquals(baseHeaderLeft + 12, header.paddingLeft)
+        assertEquals(baseHeaderTop + 84, header.paddingTop)
+        assertEquals(baseHeaderRight + 16, header.paddingRight)
+        assertEquals(baseHeaderBottom, header.paddingBottom)
+
+        assertEquals(baseScrollLeft + 12, scroll.paddingLeft)
+        assertEquals(baseScrollRight + 16, scroll.paddingRight)
+
+        assertEquals(baseBannerLeft + 12, adBanner.paddingLeft)
+        assertEquals(baseBannerTop, adBanner.paddingTop)
+        assertEquals(baseBannerRight + 16, adBanner.paddingRight)
+        assertEquals(baseBannerBottom + 72, adBanner.paddingBottom)
 
         controller.pause().stop().destroy()
     }

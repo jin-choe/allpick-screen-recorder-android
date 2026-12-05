@@ -8,7 +8,7 @@ import kotlin.math.roundToInt
 enum class ResolutionPreset(val shortSidePx: Int, val label: String) {
     HD_720(720, "720p HD"),
     FHD_1080(1080, "1080p FHD"),
-    NATIVE(1440, "원본 고화질");
+    NATIVE(1440, "Original HD");
 
     companion object {
         fun fromName(name: String?): ResolutionPreset =
@@ -17,10 +17,10 @@ enum class ResolutionPreset(val shortSidePx: Int, val label: String) {
 }
 
 enum class AudioMode(val label: String, val needsMicPermission: Boolean, val needsInternalAudio: Boolean) {
-    MUTE("무음", false, false),
-    MIC("마이크", true, false),
-    INTERNAL("내부 소리", true, true),
-    INTERNAL_AND_MIC("내부+마이크", true, true);
+    MUTE("Mute", false, false),
+    MIC("Mic", true, false),
+    INTERNAL("Internal Audio", true, true),
+    INTERNAL_AND_MIC("Internal + Mic", true, true);
 
     companion object {
         fun fromName(name: String?): AudioMode =

@@ -1,41 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootContainer"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
     android:orientation="vertical"
     android:background="@color/bg_page">
 
     <!-- Dark Brand Header -->
     <LinearLayout
+        android:id="@+id/headerContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/header_dark"
         android:orientation="vertical"
         android:paddingStart="20dp"
-        android:paddingEnd="20dp"
-        android:paddingTop="18dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="16dp"
         android:paddingBottom="16dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Allpick 무료 화면 녹화기"
-            android:textColor="#FFFFFF"
-            android:textSize="21sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvHeaderTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="@string/header_title"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLanguage"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="0dp"
+                android:minHeight="36dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:paddingTop="6dp"
+                android:paddingBottom="6dp"
+                android:includeFontPadding="false"
+                android:contentDescription="@string/lang_button_desc"
+                android:text="🌐 EN"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="12.5sp"
+                android:textStyle="bold"
+                app:backgroundTint="#1E293B"
+                app:cornerRadius="10dp"
+                app:strokeColor="#334155"
+                app:strokeWidth="1dp" />
+        </LinearLayout>
 
         <TextView
+            android:id="@+id/tvHeaderSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="워터마크 없음 · 시간 제한 없음 · 내부 오디오 + 마이크 지원"
+            android:text="@string/header_subtitle"
             android:textColor="#94A3B8"
             android:textSize="12.5sp" />
     </LinearLayout>
 
     <ScrollView
+        android:id="@+id/mainScrollView"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -75,7 +113,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="● 녹화 대기 중"
+                            android:text="@string/status_idle"
                             android:textColor="@color/text_primary"
                             android:textSize="15sp"
                             android:textStyle="bold" />
@@ -97,7 +135,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:layout_marginBottom="12dp"
-                        android:text="저장 위치: 갤러리 → Movies/AllpickRecorder (MP4 고화질)"
+                        android:text="@string/status_hint_default"
                         android:textColor="@color/text_muted"
                         android:textSize="12sp" />
 
@@ -111,7 +149,8 @@
                         android:paddingTop="12dp"
                         android:paddingBottom="12dp"
                         android:includeFontPadding="false"
-                        android:text="● 화면 녹화 시작"
+                        android:text="@string/btn_record_start"
+                        android:textAllCaps="false"
                         android:textColor="#FFFFFF"
                         android:textSize="15.5sp"
                         android:textStyle="bold"
@@ -130,7 +169,8 @@
                         android:paddingTop="10dp"
                         android:paddingBottom="10dp"
                         android:includeFontPadding="false"
-                        android:text="⏸ 일시정지"
+                        android:text="@string/btn_pause"
+                        android:textAllCaps="false"
                         android:textColor="@color/text_primary"
                         android:textSize="14sp"
                         android:textStyle="bold"
@@ -150,7 +190,8 @@
                         android:paddingTop="10dp"
                         android:paddingBottom="10dp"
                         android:includeFontPadding="false"
-                        android:text="플로팅 제어 버튼 권한 켜기 (다른 앱 위에 표시)"
+                        android:text="@string/btn_overlay_permission"
+                        android:textAllCaps="false"
                         android:textColor="@color/accent_blue"
                         android:textSize="13sp"
                         android:textStyle="bold"
@@ -181,7 +222,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="화질 및 오디오 설정"
+                        android:text="@string/section_quality_audio"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -192,7 +233,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:layout_marginBottom="6dp"
-                        android:text="해상도"
+                        android:text="@string/label_resolution"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -217,7 +258,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="720p HD"
+                            android:text="@string/res_720p"
+                            android:textAllCaps="false"
                             android:textSize="12.5sp"
                             app:cornerRadius="10dp" />
 
@@ -236,7 +278,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="1080p FHD"
+                            android:text="@string/res_1080p"
+                            android:textAllCaps="false"
                             android:textSize="12.5sp"
                             app:cornerRadius="10dp" />
 
@@ -254,7 +297,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="원본 고화질"
+                            android:text="@string/res_native"
+                            android:textAllCaps="false"
                             android:textSize="12.5sp"
                             app:cornerRadius="10dp" />
                     </LinearLayout>
@@ -265,7 +309,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:layout_marginBottom="6dp"
-                        android:text="프레임 속도 (FPS)"
+                        android:text="@string/label_fps"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -288,7 +332,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="24 fps"
+                            android:text="@string/fps_24"
+                            android:textAllCaps="false"
                             android:textSize="12.5sp"
                             app:cornerRadius="10dp" />
 
@@ -305,7 +350,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="30 fps"
+                            android:text="@string/fps_30"
+                            android:textAllCaps="false"
                             android:textSize="12.5sp"
                             app:cornerRadius="10dp" />
 
@@ -321,7 +367,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="60 fps"
+                            android:text="@string/fps_60"
+                            android:textAllCaps="false"
                             android:textSize="12.5sp"
                             app:cornerRadius="10dp" />
                     </LinearLayout>
@@ -332,7 +379,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:layout_marginBottom="6dp"
-                        android:text="비트레이트 (선명도)"
+                        android:text="@string/label_bitrate"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -357,7 +404,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="4M"
+                            android:text="@string/bitrate_4m"
+                            android:textAllCaps="false"
                             android:textSize="12.5sp"
                             app:cornerRadius="10dp" />
 
@@ -376,7 +424,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="8M"
+                            android:text="@string/bitrate_8m"
+                            android:textAllCaps="false"
                             android:textSize="12.5sp"
                             app:cornerRadius="10dp" />
 
@@ -395,7 +444,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="12M"
+                            android:text="@string/bitrate_12m"
+                            android:textAllCaps="false"
                             android:textSize="12.5sp"
                             app:cornerRadius="10dp" />
 
@@ -413,7 +463,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="16M"
+                            android:text="@string/bitrate_16m"
+                            android:textAllCaps="false"
                             android:textSize="12.5sp"
                             app:cornerRadius="10dp" />
                     </LinearLayout>
@@ -424,7 +475,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:layout_marginBottom="6dp"
-                        android:text="오디오 녹음 소스 (Android 10+ 내부 소리 지원)"
+                        android:text="@string/label_audio_source"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -447,7 +498,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="무음"
+                            android:text="@string/audio_mute"
+                            android:textAllCaps="false"
                             android:textSize="13sp"
                             app:cornerRadius="10dp" />
 
@@ -463,7 +515,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="마이크 (목소리)"
+                            android:text="@string/audio_mic"
+                            android:textAllCaps="false"
                             android:textSize="13sp"
                             app:cornerRadius="10dp" />
                     </LinearLayout>
@@ -487,7 +540,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="내부 소리 (앱/게임)"
+                            android:text="@string/audio_internal"
+                            android:textAllCaps="false"
                             android:textSize="13sp"
                             app:cornerRadius="10dp" />
 
@@ -503,7 +557,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="내부 + 마이크 동시"
+                            android:text="@string/audio_both"
+                            android:textAllCaps="false"
                             android:textSize="13sp"
                             app:cornerRadius="10dp" />
                     </LinearLayout>
@@ -514,7 +569,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:layout_marginBottom="6dp"
-                        android:text="시작 카운트다운"
+                        android:text="@string/label_countdown"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -537,7 +592,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="즉시 시작"
+                            android:text="@string/countdown_instant"
+                            android:textAllCaps="false"
                             android:textSize="12.5sp"
                             app:cornerRadius="10dp" />
 
@@ -554,7 +610,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="3초 후"
+                            android:text="@string/countdown_3s"
+                            android:textAllCaps="false"
                             android:textSize="12.5sp"
                             app:cornerRadius="10dp" />
 
@@ -570,7 +627,8 @@
                             android:paddingTop="8dp"
                             android:paddingBottom="8dp"
                             android:includeFontPadding="false"
-                            android:text="5초 후"
+                            android:text="@string/countdown_5s"
+                            android:textAllCaps="false"
                             android:textSize="12.5sp"
                             app:cornerRadius="10dp" />
                     </LinearLayout>
@@ -599,7 +657,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="8dp"
-                        android:text="편의 제어 옵션"
+                        android:text="@string/section_controls"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -608,17 +666,18 @@
                         android:id="@+id/swFullScreenCapture"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="전체 화면 녹화 고정 (플로팅 버튼·오버레이 포함, 권장)"
+                        android:text="@string/switch_fullscreen_capture"
                         android:textColor="@color/text_primary"
                         android:textSize="13.5sp" />
 
                     <TextView
+                        android:id="@+id/tvSingleAppNotice"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="-2dp"
                         android:layout_marginBottom="8dp"
                         android:lineSpacingExtra="2dp"
-                        android:text="💡 '앱 하나만 녹화'를 사용하려면 위 '전체 화면 녹화 고정' 스위치를 꺼주세요. (켜져 있으면 권한 창에 '앱 하나 공유 - 지원되지 않음'으로 표시되며, 그대로 시작하면 전체 화면이 정상 녹화됩니다.)"
+                        android:text="@string/notice_single_app_capture"
                         android:textColor="@color/text_secondary"
                         android:textSize="11.5sp" />
 
@@ -626,7 +685,7 @@
                         android:id="@+id/swFloatingBubble"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="플로팅 제어 바 표시 (일시정지·정지·미니 축소)"
+                        android:text="@string/switch_floating_bubble"
                         android:textColor="@color/text_primary"
                         android:textSize="13.5sp" />
 
@@ -634,7 +693,7 @@
                         android:id="@+id/swShakeStop"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="휴대폰 흔들어서 녹화 정지"
+                        android:text="@string/switch_shake_stop"
                         android:textColor="@color/text_primary"
                         android:textSize="13.5sp" />
 
@@ -642,7 +701,7 @@
                         android:id="@+id/swScreenOffStop"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="화면 꺼지면 자동 저장 및 정지"
+                        android:text="@string/switch_screen_off_stop"
                         android:textColor="@color/text_primary"
                         android:textSize="13.5sp" />
 
@@ -678,7 +737,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="내 녹화 영상 보관함 (0개)"
+                            android:text="@string/recordings_title_initial"
                             android:textColor="@color/text_primary"
                             android:textSize="16sp"
                             android:textStyle="bold" />
@@ -696,7 +755,8 @@
                             android:paddingTop="6dp"
                             android:paddingBottom="6dp"
                             android:includeFontPadding="false"
-                            android:text="새로고침"
+                            android:text="@string/btn_refresh"
+                            android:textAllCaps="false"
                             android:textColor="@color/accent_blue"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -709,7 +769,7 @@
                         android:gravity="center"
                         android:paddingTop="14dp"
                         android:paddingBottom="14dp"
-                        android:text="아직 녹화된 영상이 없습니다.\n위 [● 화면 녹화 시작] 버튼을 눌러 첫 영상을 촬영해 보세요!"
+                        android:text="@string/recordings_empty"
                         android:textColor="@color/text_muted"
                         android:textSize="13sp" />
 
@@ -740,7 +800,6 @@
                 android:gravity="center"
                 android:paddingTop="4dp"
                 android:paddingBottom="6dp"
-                android:text="Allpick 화면 녹화기 v1.0.5 · 녹화 영상 100% 기기 로컬 저장\n공식 사이트: tools.allpick.org/screen-recorder/"
                 android:textColor="@color/text_muted"
                 android:textSize="11.5sp" />
 
@@ -751,7 +810,7 @@
                 android:gravity="center"
                 android:paddingTop="2dp"
                 android:paddingBottom="10dp"
-                android:text="개인정보처리방침 보기"
+                android:text="@string/privacy_policy_link"
                 android:textColor="@color/accent_blue"
                 android:textSize="11.5sp" />
 

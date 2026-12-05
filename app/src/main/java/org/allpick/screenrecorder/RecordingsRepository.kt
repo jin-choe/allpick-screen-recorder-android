@@ -141,7 +141,7 @@ object RecordingsRepository {
     }
 
     fun formatDate(epochSec: Long): String {
-        val sdf = SimpleDateFormat("MM/dd HH:mm", Locale.KOREA)
+        val sdf = SimpleDateFormat("MM/dd HH:mm", Locale.getDefault())
         return sdf.format(Date(epochSec * 1000L))
     }
 }

@@ -173,15 +173,15 @@ class ScreenRecordService : Service(), SensorEventListener {
                 }
 
                 if (resultData == null) {
-                    _state.value = RecordingState(errorMessage = "화면 녹화 권한 데이터가 없습니다.")
+                    _state.value = RecordingState(errorMessage = getString(R.string.error_no_capture_permission_data))
                     stopSelf()
                     return START_NOT_STICKY
                 }
 
                 // CRITICAL Android 14/15/16 rule: startForeground MUST be called BEFORE getMediaProjection()!
                 startForegroundWithTypes(
-                    title = "화면 녹화 준비 중…",
-                    text = "Allpick 화면 녹화기 실행 중",
+                    title = getString(R.string.notif_preparing_title),
+                    text = getString(R.string.notif_preparing_text),
                     isRecording = false,
                     paused = false
                 )
@@ -190,7 +190,7 @@ class ScreenRecordService : Service(), SensorEventListener {
                     val mpm = getSystemService(MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
                     val mp = mpm.getMediaProjection(resultCode, resultData)
                     if (mp == null) {
-                        _state.value = RecordingState(errorMessage = "화면 캡처 세션을 시작하지 못했습니다.")
+                        _state.value = RecordingState(errorMessage = getString(R.string.error_capture_session_failed))
                         stopSelf()
                         return START_NOT_STICKY
                     }
@@ -200,7 +200,12 @@ class ScreenRecordService : Service(), SensorEventListener {
 
                     beginCountdownOrRecord()
                 } catch (e: Exception) {
-                    _state.value = RecordingState(errorMessage = "녹화 시작 오류: ${e.message ?: "권한 확인 필요"}")
+                    _state.value = RecordingState(
+                        errorMessage = getString(
+                            R.string.error_start_failed,
+                            e.message ?: getString(R.string.error_check_permissions)
+                        )
+                    )
                     cleanupAll()
                     stopSelf()
                 }
@@ -339,8 +344,8 @@ class ScreenRecordService : Service(), SensorEventListener {
             )
 
             updateNotification(
-                title = "● 화면 녹화 중 (${width}×${height} · ${fps}fps)",
-                text = "알림에서 일시정지 또는 정지할 수 있습니다.",
+                title = getString(R.string.notif_recording_title_detail, width, height, fps),
+                text = getString(R.string.notif_recording_text),
                 isRecording = true,
                 paused = false
             )
@@ -358,7 +363,12 @@ class ScreenRecordService : Service(), SensorEventListener {
             mainHandler.post(timerRunnable)
         } catch (e: Exception) {
             deleteFailedOutput()
-            _state.value = RecordingState(errorMessage = "녹화 인코더 오류: ${e.message ?: "720p/30fps로 다시 시도해 주세요."}")
+            _state.value = RecordingState(
+                errorMessage = getString(
+                    R.string.error_encoder_failed,
+                    e.message ?: getString(R.string.error_retry_720p)
+                )
+            )
             cleanupAll()
             stopSelf()
         }
@@ -431,10 +441,10 @@ class ScreenRecordService : Service(), SensorEventListener {
                 put(MediaStore.Video.Media.IS_PENDING, 1)
             }
             val uri = contentResolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values)
-                ?: throw IllegalStateException("MediaStore 파일 생성 실패")
+                ?: throw IllegalStateException(getString(R.string.error_mediastore_create_failed))
             currentOutputUri = uri
             val pfd = contentResolver.openFileDescriptor(uri, "rw")
-                ?: throw IllegalStateException("파일 디스크립터 열기 실패")
+                ?: throw IllegalStateException(getString(R.string.error_open_fd_failed))
             outputPfd = pfd
             return pfd.fileDescriptor
         } else {
@@ -507,8 +517,8 @@ class ScreenRecordService : Service(), SensorEventListener {
                 floatingPauseBtn?.text = "▶"
                 floatingTimerTv?.setTextColor(Color.parseColor("#FDE047"))
                 updateNotification(
-                    title = "⏸ 녹화 일시정지됨 (${RecordingsRepository.formatDuration(accumulatedMs)})",
-                    text = "재개 또는 정지를 선택하세요.",
+                    title = getString(R.string.notif_paused_title, RecordingsRepository.formatDuration(accumulatedMs)),
+                    text = getString(R.string.notif_paused_text),
                     isRecording = true,
                     paused = true
                 )
@@ -525,8 +535,8 @@ class ScreenRecordService : Service(), SensorEventListener {
                 floatingTimerTv?.setTextColor(Color.WHITE)
                 mainHandler.post(timerRunnable)
                 updateNotification(
-                    title = "● 화면 녹화 중",
-                    text = "알림에서 일시정지 또는 정지할 수 있습니다.",
+                    title = getString(R.string.status_recording),
+                    text = getString(R.string.notif_recording_text),
                     isRecording = true,
                     paused = false
                 )
@@ -583,7 +593,7 @@ class ScreenRecordService : Service(), SensorEventListener {
         )
 
         if (showToast && savedUri != null) {
-            Toast.makeText(this, "녹화 저장 완료! ($currentFileName)", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, getString(R.string.toast_recording_saved, currentFileName), Toast.LENGTH_LONG).show()
         }
 
         if (wasRecording && savedUri != null) {
@@ -620,7 +630,7 @@ class ScreenRecordService : Service(), SensorEventListener {
 
     private fun showCountdownOverlay(number: Int) {
         if (!canDrawOverlays()) {
-            Toast.makeText(this, "녹화 시작 ${number}초 전…", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_countdown, number), Toast.LENGTH_SHORT).show()
             return
         }
         val wm = windowManager ?: return
@@ -941,8 +951,12 @@ class ScreenRecordService : Service(), SensorEventListener {
                 Intent(this, ScreenRecordService::class.java).setAction(ACTION_STOP),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             )
-            builder.addAction(0, if (paused) "▶ 재개" else "⏸ 일시정지", pausePi)
-            builder.addAction(0, "⏹ 녹화 정지", stopPi)
+            builder.addAction(
+                0,
+                if (paused) getString(R.string.notif_action_resume) else getString(R.string.btn_pause),
+                pausePi
+            )
+            builder.addAction(0, getString(R.string.notif_action_stop), stopPi)
         }
         return builder.build()
     }
