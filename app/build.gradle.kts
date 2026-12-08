@@ -11,8 +11,8 @@ android {
         applicationId = "org.allpick.screenrecorder"
         minSdk = 24
         targetSdk = 36
-        versionCode = 8
-        versionName = "1.1.0"
+        versionCode = 9
+        versionName = "1.2.0"
 
         // Google official AdMob test IDs by default (real IDs injected via CI secrets).
         val admobAppId = System.getenv("ADMOB_APP_ID")?.trim().takeUnless { it.isNullOrEmpty() }
@@ -92,6 +92,7 @@ dependencies {
     implementation("androidx.constraintlayout:constraintlayout:2.2.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
     implementation("com.google.android.gms:play-services-ads:24.1.0")
+    implementation("com.android.billingclient:billing-ktx:7.1.1")
 
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.14.1")

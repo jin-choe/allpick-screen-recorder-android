@@ -12,10 +12,13 @@ class AllpickRecorderApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        AdFreeBillingManager.initialize(this)
         appScope.launch {
             try {
                 MobileAds.initialize(this@AllpickRecorderApp) {
-                    AdManager.preloadInterstitial(this@AllpickRecorderApp)
+                    if (!AdFreeBillingManager.isAdFree(this@AllpickRecorderApp)) {
+                        AdManager.preloadInterstitial(this@AllpickRecorderApp)
+                    }
                 }
             } catch (_: Throwable) {
                 // Never crash app startup if Play Services / WebView is temporarily unavailable

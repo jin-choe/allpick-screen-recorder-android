@@ -116,4 +116,32 @@
     <string name="cross_promo_title">Allpick 更多免费应用</string>
     <string name="cross_promo_subtitle">在 Google Play 直接免费下载</string>
     <string name="cross_promo_cta">前往 Google Play 下载 →</string>
+
+    <!-- Ad-Free Subscription & Billing -->
+    <string name="btn_remove_ads">✨ 去除广告</string>
+    <string name="btn_ad_free_active">✓ 已订阅免广告</string>
+    <string name="adfree_dialog_title">去除所有广告</string>
+    <string name="adfree_dialog_subtitle">告别横幅与插屏广告，畅享清爽纯粹的屏幕录制体验。</string>
+    <string name="adfree_active_badge">✓ 免广告订阅已生效</string>
+    <string name="adfree_plan_monthly_title">月度订阅</string>
+    <string name="adfree_plan_monthly_desc">按月续订 · 随时可在 Google Play 取消</string>
+    <string name="adfree_price_monthly_format">%1$s / 月</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / 月</string>
+    <string name="adfree_plan_yearly_title">年度订阅</string>
+    <string name="adfree_yearly_badge">立省 50% · 推荐</string>
+    <string name="adfree_plan_yearly_desc">比月付立省 50% · 随时可在 Google Play 取消</string>
+    <string name="adfree_price_yearly_format">%1$s / 年</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / 年</string>
+    <string name="adfree_btn_subscribe">立即订阅</string>
+    <string name="adfree_btn_restore">恢复购买</string>
+    <string name="adfree_btn_close">关闭</string>
+    <string name="adfree_footer_note">除非在当前订阅期结束前至少 24 小时取消，否则订阅将通过 Google Play 自动续订。</string>
+    <string name="billing_not_ready">正在准备 Google Play 结算信息，请稍后再试。</string>
+    <string name="billing_purchase_success">感谢订阅！所有广告已全部移除。</string>
+    <string name="billing_purchase_pending">您的付款正在确认中，完成后将自动去除广告。</string>
+    <string name="billing_purchase_cancelled">已取消订阅购买。</string>
+    <string name="billing_purchase_failed">无法完成购买，请重试。</string>
+    <string name="billing_already_owned">您已拥有有效的免广告订阅。</string>
+    <string name="billing_restore_active">已恢复订阅！所有广告已移除。</string>
+    <string name="billing_restore_none">未找到此账号的有效免广告订阅。</string>
 </resources>

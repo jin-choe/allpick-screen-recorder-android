@@ -1,5 +1,6 @@
 package org.allpick.screenrecorder
 
+import android.content.Context
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.view.View
@@ -59,6 +60,7 @@ class MainActivityRuntimeTest {
         val perms = pkgInfo.requestedPermissions?.toSet().orEmpty()
         assertTrue(perms.contains("android.permission.INTERNET"))
         assertTrue(perms.contains("com.google.android.gms.permission.AD_ID"))
+        assertTrue(perms.contains("com.android.vending.BILLING"))
         assertTrue(perms.contains("android.permission.FOREGROUND_SERVICE"))
         assertTrue(perms.contains("android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"))
         assertTrue(perms.contains("android.permission.FOREGROUND_SERVICE_MICROPHONE"))
@@ -90,6 +92,7 @@ class MainActivityRuntimeTest {
             val btnAudioBoth = activity.findViewById<Button>(R.id.btnAudioBoth)
             val btnCd5 = activity.findViewById<Button>(R.id.btnCd5)
             val btnLanguage = activity.findViewById<Button>(R.id.btnLanguage)
+            val btnRemoveAds = activity.findViewById<Button>(R.id.btnRemoveAds)
 
             assertNotNull(btnRecord)
             assertNotNull(btnRes720)
@@ -98,6 +101,8 @@ class MainActivityRuntimeTest {
             assertNotNull(btnAudioBoth)
             assertNotNull(btnCd5)
             assertNotNull(btnLanguage)
+            assertNotNull(btnRemoveAds)
+            assertEquals(View.VISIBLE, btnRemoveAds.visibility)
             assertNotNull(activity.findViewById(R.id.adBannerContainer))
             assertNotNull(activity.findViewById(R.id.tvPrivacyLink))
 
@@ -185,6 +190,11 @@ class MainActivityRuntimeTest {
                 assertTrue(localizedCtx.getString(R.string.notif_paused_title, "00:15").contains("00:15"))
                 assertTrue(localizedCtx.getString(R.string.toast_recording_saved, "clip.mp4").contains("clip.mp4"))
                 assertTrue(localizedCtx.getString(R.string.toast_countdown, 5).contains("5"))
+                assertFalse(localizedCtx.getString(R.string.btn_remove_ads).isBlank())
+                assertFalse(localizedCtx.getString(R.string.adfree_dialog_title).isBlank())
+                assertFalse(localizedCtx.getString(R.string.billing_not_ready).isBlank())
+                assertTrue(localizedCtx.getString(R.string.adfree_price_monthly_format, "₩5,000").contains("₩5,000"))
+                assertTrue(localizedCtx.getString(R.string.adfree_price_yearly_format, "₩30,000").contains("₩30,000"))
 
                 // Launch MainActivity under this locale qualifier
                 RuntimeEnvironment.setQualifiers("${lang.tag}-w360dp-h800dp-xhdpi")
@@ -298,6 +308,45 @@ class MainActivityRuntimeTest {
             assertTrue("Must not upscale height ($outH > $h)", outH <= h)
             assertTrue("Width must be positive", outW >= 320)
             assertTrue("Height must be positive", outH >= 320)
+        }
+    }
+
+    @Test
+    fun adFreeBillingConstantsPersistenceAndUiStateWork() {
+        val ctx = ApplicationProvider.getApplicationContext<AllpickRecorderApp>()
+        assertEquals("allpick_ad_free", AdFreeBillingManager.PRODUCT_ID_AD_FREE)
+        assertEquals("monthly", AdFreeBillingManager.BASE_PLAN_MONTHLY)
+        assertEquals("yearly", AdFreeBillingManager.BASE_PLAN_YEARLY)
+
+        try {
+            AdFreeBillingManager.setAdFreeForTest(ctx, false)
+            assertFalse(AdFreeBillingManager.isAdFree(ctx))
+
+            AdFreeBillingManager.setAdFreeForTest(ctx, true)
+            assertTrue(AdFreeBillingManager.isAdFree(ctx))
+            val prefs = ctx.getSharedPreferences("allpick_billing_prefs", Context.MODE_PRIVATE)
+            assertTrue(prefs.getBoolean("is_ad_free", false))
+
+            val controller = Robolectric.buildActivity(MainActivity::class.java)
+                .create()
+                .start()
+                .resume()
+                .visible()
+            val activity = controller.get()
+
+            val btnRemoveAds = activity.findViewById<Button>(R.id.btnRemoveAds)
+            val adBannerContainer = activity.findViewById<View>(R.id.adBannerContainer)
+            assertEquals(activity.getString(R.string.btn_ad_free_active), btnRemoveAds.text.toString())
+            assertEquals(View.GONE, adBannerContainer.visibility)
+
+            var proceeded = false
+            AdManager.showBeforeAction(activity) { proceeded = true }
+            assertTrue("showBeforeAction must invoke onProceed cleanly when ad-free / Robolectric", proceeded)
+            assertFalse("Interstitial must not be ready when ad-free", AdManager.isReadyToShow(activity))
+
+            controller.pause().stop().destroy()
+        } finally {
+            AdFreeBillingManager.setAdFreeForTest(ctx, false)
         }
     }
 

@@ -13,7 +13,7 @@ class InterstitialAdActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (ScreenRecordService.state.value.phase != RecordingPhase.IDLE) {
+        if (AdFreeBillingManager.isAdFree(this) || ScreenRecordService.state.value.phase != RecordingPhase.IDLE) {
             finish()
             return
         }

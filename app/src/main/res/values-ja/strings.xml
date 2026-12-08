@@ -116,4 +116,32 @@
     <string name="cross_promo_title">Allpick のその他の無料アプリ</string>
     <string name="cross_promo_subtitle">Google Play から今すぐダウンロード</string>
     <string name="cross_promo_cta">Google Play で入手 →</string>
+
+    <!-- Ad-Free Subscription & Billing -->
+    <string name="btn_remove_ads">✨ 広告を非表示</string>
+    <string name="btn_ad_free_active">✓ 広告なし利用中</string>
+    <string name="adfree_dialog_title">すべての広告を非表示</string>
+    <string name="adfree_dialog_subtitle">バナー広告・全画面広告なしで快適に画面録画をご利用いただけます。</string>
+    <string name="adfree_active_badge">✓ 広告なしサブスクリプション利用中</string>
+    <string name="adfree_plan_monthly_title">月額プラン</string>
+    <string name="adfree_plan_monthly_desc">毎月更新 · Google Play でいつでも解約可能</string>
+    <string name="adfree_price_monthly_format">%1$s / 月</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / 月</string>
+    <string name="adfree_plan_yearly_title">年間プラン</string>
+    <string name="adfree_yearly_badge">50% OFF · おすすめ</string>
+    <string name="adfree_plan_yearly_desc">月額より 50% お得 · Google Play でいつでも解約可能</string>
+    <string name="adfree_price_yearly_format">%1$s / 年</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / 年</string>
+    <string name="adfree_btn_subscribe">購読する</string>
+    <string name="adfree_btn_restore">購入を復元</string>
+    <string name="adfree_btn_close">閉じる</string>
+    <string name="adfree_footer_note">サブスクリプションは期間終了の24時間前までに解約しない限り、Google Play経由で自動更新されます。</string>
+    <string name="billing_not_ready">Google Play 課金情報を準備中です。しばらくしてからもう一度お試しください。</string>
+    <string name="billing_purchase_success">ありがとうございます！すべての広告が非表示になりました。</string>
+    <string name="billing_purchase_pending">お支払いの確認待ちです。完了後に自動で広告が非表示になります。</string>
+    <string name="billing_purchase_cancelled">サブスクリプションの購入がキャンセルされました。</string>
+    <string name="billing_purchase_failed">購入を完了できませんでした。もう一度お試しください。</string>
+    <string name="billing_already_owned">すでに広告なしサブスクリプションをご利用中です。</string>
+    <string name="billing_restore_active">購入を復元しました！すべての広告が非表示になります。</string>
+    <string name="billing_restore_none">このアカウントで有効な広告なしサブスクリプションが見つかりませんでした。</string>
 </resources>

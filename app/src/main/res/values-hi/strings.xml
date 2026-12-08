@@ -116,4 +116,32 @@
     <string name="cross_promo_title">Allpick के अन्य मुफ्त ऐप्स</string>
     <string name="cross_promo_subtitle">Google Play से सीधे डाउनलोड करें</string>
     <string name="cross_promo_cta">Google Play से पाएं →</string>
+
+    <!-- Ad-Free Subscription & Billing -->
+    <string name="btn_remove_ads">✨ विज्ञापन हटाएं</string>
+    <string name="btn_ad_free_active">✓ विज्ञापन-मुक्त सक्रिय</string>
+    <string name="adfree_dialog_title">सभी विज्ञापन हटाएं</string>
+    <string name="adfree_dialog_subtitle">बिना किसी बैनर या फ़ुल-स्क्रीन विज्ञापन के स्क्रीन रिकॉर्डर का आनंद लें।</string>
+    <string name="adfree_active_badge">✓ विज्ञापन-मुक्त सब्सक्रिप्शन सक्रिय है</string>
+    <string name="adfree_plan_monthly_title">मासिक प्लान</string>
+    <string name="adfree_plan_monthly_desc">मासिक बिलिंग · Google Play पर कभी भी रद्द करें</string>
+    <string name="adfree_price_monthly_format">%1$s / माह</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / माह</string>
+    <string name="adfree_plan_yearly_title">वार्षिक प्लान</string>
+    <string name="adfree_yearly_badge">50% छूट · श्रेष्ठ</string>
+    <string name="adfree_plan_yearly_desc">मासिक की तुलना में 50% बचत · Google Play पर कभी भी रद्द करें</string>
+    <string name="adfree_price_yearly_format">%1$s / वर्ष</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / वर्ष</string>
+    <string name="adfree_btn_subscribe">सब्सक्राइब करें</string>
+    <string name="adfree_btn_restore">खरीदारी पुनर्स्थापित करें</string>
+    <string name="adfree_btn_close">बंद करें</string>
+    <string name="adfree_footer_note">यदि वर्तमान अवधि समाप्त होने से कम से कम 24 घंटे पहले रद्द नहीं किया गया, तो Google Play के माध्यम से सब्सक्रिप्शन स्वतः नवीनीकृत हो जाएगा।</string>
+    <string name="billing_not_ready">Google Play बिलिंग तैयार हो रही है। कृपया कुछ क्षण बाद पुनः प्रयास करें।</string>
+    <string name="billing_purchase_success">धन्यवाद! सभी विज्ञापन हटा दिए गए हैं।</string>
+    <string name="billing_purchase_pending">आपका भुगतान पुष्टि के लिए लंबित है। पूरा होते ही विज्ञापन हट जाएंगे।</string>
+    <string name="billing_purchase_cancelled">सब्सक्रिप्शन खरीदारी रद्द कर दी गई।</string>
+    <string name="billing_purchase_failed">खरीदारी पूरी नहीं हो सकी। कृपया पुनः प्रयास करें।</string>
+    <string name="billing_already_owned">आपका विज्ञापन-मुक्त सब्सक्रिप्शन पहले से सक्रिय है।</string>
+    <string name="billing_restore_active">सब्सक्रिप्शन पुनर्स्थापित हो गया! सभी विज्ञापन हटा दिए गए हैं।</string>
+    <string name="billing_restore_none">इस खाते के लिए कोई सक्रिय विज्ञापन-मुक्त सब्सक्रिप्शन नहीं मिला।</string>
 </resources>

@@ -116,4 +116,32 @@
     <string name="cross_promo_title">More Free Apps by Allpick</string>
     <string name="cross_promo_subtitle">Download directly from Google Play</string>
     <string name="cross_promo_cta">Get on Google Play →</string>
+
+    <!-- Ad-Free Subscription & Billing -->
+    <string name="btn_remove_ads">✨ Remove Ads</string>
+    <string name="btn_ad_free_active">✓ Ad-Free Active</string>
+    <string name="adfree_dialog_title">Remove All Ads</string>
+    <string name="adfree_dialog_subtitle">Enjoy Screen Recorder with zero banner and interstitial ads.</string>
+    <string name="adfree_active_badge">✓ Ad-Free Subscription Active</string>
+    <string name="adfree_plan_monthly_title">Monthly Plan</string>
+    <string name="adfree_plan_monthly_desc">Billed monthly · Cancel anytime on Google Play</string>
+    <string name="adfree_price_monthly_format">%1$s / mo</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / mo</string>
+    <string name="adfree_plan_yearly_title">Yearly Plan</string>
+    <string name="adfree_yearly_badge">50% OFF · BEST</string>
+    <string name="adfree_plan_yearly_desc">Save 50% vs monthly · Cancel anytime on Google Play</string>
+    <string name="adfree_price_yearly_format">%1$s / yr</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / yr</string>
+    <string name="adfree_btn_subscribe">Subscribe</string>
+    <string name="adfree_btn_restore">Restore Purchases</string>
+    <string name="adfree_btn_close">Close</string>
+    <string name="adfree_footer_note">Subscriptions renew automatically via Google Play unless cancelled at least 24 hours before the end of the current period.</string>
+    <string name="billing_not_ready">Google Play billing is preparing. Please try again in a moment.</string>
+    <string name="billing_purchase_success">Thank you! All ads have been removed.</string>
+    <string name="billing_purchase_pending">Your payment is pending confirmation. Ads will be removed once completed.</string>
+    <string name="billing_purchase_cancelled">Subscription purchase was cancelled.</string>
+    <string name="billing_purchase_failed">Could not complete the purchase. Please try again.</string>
+    <string name="billing_already_owned">Your Ad-Free subscription is already active.</string>
+    <string name="billing_restore_active">Subscription restored! All ads are removed.</string>
+    <string name="billing_restore_none">No active Ad-Free subscription found for this account.</string>
 </resources>

@@ -38,6 +38,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var headerContainer: LinearLayout
     private lateinit var mainScrollView: View
     private lateinit var btnLanguage: MaterialButton
+    private lateinit var btnRemoveAds: MaterialButton
 
     private lateinit var tvStatusBadge: TextView
     private lateinit var tvTimer: TextView
@@ -84,6 +85,13 @@ class MainActivity : AppCompatActivity() {
 
     private var config: RecorderConfig = RecorderConfig()
     private var pendingStartAfterPermissions = false
+    private var pendingStartRecordAd = false
+
+    private val adFreeListener: (Boolean) -> Unit = { isAdFree ->
+        if (!isFinishing && !isDestroyed) {
+            applyAdFreeUi(isAdFree)
+        }
+    }
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions()
@@ -133,14 +141,21 @@ class MainActivity : AppCompatActivity() {
         wireControls()
         observeServiceState()
         refreshRecordings()
-        setupBannerAd()
+        AdFreeBillingManager.initialize(this)
+        AdFreeBillingManager.addListener(adFreeListener)
+        applyAdFreeUi(AdFreeBillingManager.isAdFree(this))
         AdManager.preloadInterstitial(this)
         AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
     }
 
     override fun onResume() {
         super.onResume()
-        bannerAdView?.resume()
+        AdFreeBillingManager.refreshPurchases(this)
+        val adFree = AdFreeBillingManager.isAdFree(this)
+        applyAdFreeUi(adFree)
+        if (!adFree) {
+            bannerAdView?.resume()
+        }
         updateLanguageButtonLabel()
         updateOverlayPermissionBanner()
         refreshRecordings()
@@ -152,6 +167,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        AdFreeBillingManager.removeListener(adFreeListener)
         bannerAdView?.destroy()
         bannerAdView = null
         super.onDestroy()
@@ -161,6 +177,7 @@ class MainActivity : AppCompatActivity() {
         headerContainer = findViewById(R.id.headerContainer)
         mainScrollView = findViewById(R.id.mainScrollView)
         btnLanguage = findViewById(R.id.btnLanguage)
+        btnRemoveAds = findViewById(R.id.btnRemoveAds)
 
         tvStatusBadge = findViewById(R.id.tvStatusBadge)
         tvTimer = findViewById(R.id.tvTimer)
@@ -240,10 +257,23 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        btnRemoveAds.setOnClickListener {
+            AdFreeDialog.show(this) {
+                applyAdFreeUi(AdFreeBillingManager.isAdFree(this))
+            }
+        }
+
         btnRecordToggle.setOnClickListener {
             val phase = ScreenRecordService.state.value.phase
             if (phase == RecordingPhase.IDLE) {
-                requestPermissionsAndStart()
+                if (pendingStartRecordAd) return@setOnClickListener
+                pendingStartRecordAd = true
+                AdManager.showBeforeAction(this) {
+                    pendingStartRecordAd = false
+                    if (!isFinishing && !isDestroyed && ScreenRecordService.state.value.phase == RecordingPhase.IDLE) {
+                        requestPermissionsAndStart()
+                    }
+                }
             } else {
                 startService(Intent(this, ScreenRecordService::class.java).setAction(ScreenRecordService.ACTION_STOP))
             }
@@ -337,8 +367,28 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun applyAdFreeUi(isAdFree: Boolean) {
+        if (isAdFree) {
+            btnRemoveAds.text = getString(R.string.btn_ad_free_active)
+            btnRemoveAds.setTextColor(Color.parseColor("#6EE7B7"))
+            btnRemoveAds.strokeColor = ColorStateList.valueOf(Color.parseColor("#10B981"))
+            bannerAdView?.destroy()
+            bannerAdView = null
+            adBannerContainer.removeAllViews()
+            adBannerContainer.visibility = View.GONE
+        } else {
+            btnRemoveAds.text = getString(R.string.btn_remove_ads)
+            btnRemoveAds.setTextColor(Color.parseColor("#FDE68A"))
+            btnRemoveAds.strokeColor = ColorStateList.valueOf(Color.parseColor("#F59E0B"))
+            adBannerContainer.visibility = View.VISIBLE
+            if (bannerAdView == null) {
+                setupBannerAd()
+            }
+        }
+    }
+
     private fun setupBannerAd() {
-        if (BuildConfig.ADMOB_BANNER_ID.isBlank()) return
+        if (AdFreeBillingManager.isAdFree(this) || BuildConfig.ADMOB_BANNER_ID.isBlank()) return
         try {
             val adView = AdView(this).apply {
                 adUnitId = BuildConfig.ADMOB_BANNER_ID
