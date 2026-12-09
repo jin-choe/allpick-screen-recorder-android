@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Grabador de Pantalla</string>
+    <string name="notif_channel_name">Estado de grabación de pantalla</string>
+    <string name="notif_channel_desc">Progreso de grabación de pantalla y controles de pausa/detener</string>
+
+    <!-- Header & Language -->
+    <string name="header_title">Allpick Grabador de Pantalla Gratis</string>
+    <string name="header_subtitle">Sin marca de agua · Sin límite de tiempo · Audio interno y mic</string>
+    <string name="lang_dialog_title">Seleccionar idioma</string>
+    <string name="lang_button_desc">Cambiar idioma</string>
+
+    <!-- Primary Record Control Card -->
+    <string name="status_idle">● Listo para grabar</string>
+    <string name="status_recording">● Grabando pantalla</string>
+    <string name="status_paused">⏸ En pausa</string>
+    <string name="status_countdown">⏱ Iniciando en %1$ds…</string>
+    <string name="status_hint_default">Guardado en: Galería → Movies/AllpickRecorder (HD MP4)</string>
+    <string name="status_hint_last_saved">Última grabación: %1$s (Comparte en YouTube abajo)</string>
+    <string name="btn_record_start">● Iniciar grabación de pantalla</string>
+    <string name="btn_record_stop">⏹ Detener y guardar</string>
+    <string name="btn_cancel_countdown">✕ Cancelar cuenta atrás</string>
+    <string name="btn_pause">⏸ Pausar</string>
+    <string name="btn_resume">▶ Reanudar grabación</string>
+    <string name="btn_overlay_permission">Activar controles flotantes (Mostrar sobre otras apps)</string>
+
+    <!-- Video & Audio Quality Settings Card -->
+    <string name="section_quality_audio">Ajustes de video y audio</string>
+    <string name="label_resolution">Resolución</string>
+    <string name="res_720p">720p HD</string>
+    <string name="res_1080p">1080p FHD</string>
+    <string name="res_native">HD original</string>
+
+    <string name="label_fps">Cuadros por segundo (FPS)</string>
+    <string name="fps_24">24 fps</string>
+    <string name="fps_30">30 fps</string>
+    <string name="fps_60">60 fps</string>
+
+    <string name="label_bitrate">Tasa de bits (Nitidez)</string>
+    <string name="bitrate_4m">4M</string>
+    <string name="bitrate_8m">8M</string>
+    <string name="bitrate_12m">12M</string>
+    <string name="bitrate_16m">16M</string>
+
+    <string name="label_audio_source">Fuente de audio (Audio interno Android 10+)</string>
+    <string name="audio_mute">Silencio</string>
+    <string name="audio_mic">Micrófono (Voz)</string>
+    <string name="audio_internal">Interno (Apps/Juegos)</string>
+    <string name="audio_both">Interno + Mic</string>
+
+    <string name="label_countdown">Cuenta atrás inicial</string>
+    <string name="countdown_instant">Inmediato</string>
+    <string name="countdown_3s">3 seg</string>
+    <string name="countdown_5s">5 seg</string>
+
+    <!-- Control Options Card -->
+    <string name="section_controls">Opciones de control</string>
+    <string name="switch_fullscreen_capture">Grabar solo pantalla completa (incluye controles flotantes y superposiciones, recomendado)</string>
+    <string name="notice_single_app_capture">💡 Para usar \"Grabar una sola app\", desactiva \"Grabar solo pantalla completa\" arriba. (Si está activado, el cuadro de permiso muestra \"Compartir una sola app - No compatible\"; si inicias así, grabará toda la pantalla normalmente.)</string>
+    <string name="switch_floating_bubble">Mostrar barra flotante (Pausa · Detener · Minimizar)</string>
+    <string name="switch_shake_stop">Agitar el teléfono para detener la grabación</string>
+    <string name="switch_screen_off_stop">Guardar y detener al apagar la pantalla</string>
+
+    <!-- Recordings Library Card -->
+    <string name="recordings_title_initial">Mis grabaciones (0)</string>
+    <string name="recordings_title_format">Mis grabaciones (%1$d)</string>
+    <string name="btn_refresh">Actualizar</string>
+    <string name="recordings_empty">Aún no hay grabaciones.\n¡Pulsa [● Iniciar grabación de pantalla] arriba para grabar tu primer video!</string>
+    <string name="btn_play">▶ Reproducir</string>
+    <string name="btn_share">YouTube / Compartir</string>
+    <string name="btn_delete">Eliminar</string>
+    <string name="btn_cancel">Cancelar</string>
+
+    <!-- Footer -->
+    <string name="footer_info_format">Allpick Grabador de Pantalla v%1$s · Videos guardados 100%% localmente en el dispositivo\nSitio oficial: tools.allpick.org/screen-recorder/</string>
+    <string name="privacy_policy_link">Ver política de privacidad</string>
+
+    <!-- MainActivity Toasts & Dialogs -->
+    <string name="toast_capture_cancelled">Se canceló el permiso de grabación de pantalla.</string>
+    <string name="toast_overlay_settings_hint">Actívalo en Ajustes → Aplicaciones → Mostrar sobre otras aplicaciones.</string>
+    <string name="toast_internal_audio_requires_q">La grabación de audio interno requiere Android 10 o superior.</string>
+    <string name="toast_both_audio_requires_q">La grabación simultánea de audio interno y micrófono requiere Android 10 o superior.</string>
+    <string name="toast_fullscreen_on">Grabar solo pantalla completa ACTIVADO (desactívalo para grabar una sola app)</string>
+    <string name="toast_fullscreen_off">Grabar solo pantalla completa DESACTIVADO (también puedes elegir \"Compartir una sola app\" al iniciar)</string>
+    <string name="toast_fullscreen_prompt_notice">Grabación de pantalla completa fijada · Para grabar una sola app, desactiva \"Grabar solo pantalla completa\" en la pantalla principal.</string>
+    <string name="chooser_play_video">Elegir reproductor de video</string>
+    <string name="toast_no_video_player">No se encontró ninguna app para reproducir este video.</string>
+    <string name="chooser_share_video">Compartir en YouTube u otra app</string>
+    <string name="toast_no_share_app">No se encontró ninguna app para compartir este video.</string>
+    <string name="dialog_delete_title">Eliminar grabación</string>
+    <string name="dialog_delete_message">¿Eliminar \'%1$s\'?</string>
+    <string name="toast_deleted">Eliminado.</string>
+    <string name="toast_delete_in_gallery">Por favor, elimina este video desde tu app de Galería.</string>
+
+    <!-- ScreenRecordService Notifications & Messages -->
+    <string name="error_no_capture_permission_data">Faltan los datos de permiso de captura de pantalla.</string>
+    <string name="notif_preparing_title">Preparando grabación de pantalla…</string>
+    <string name="notif_preparing_text">Allpick Grabador de Pantalla en ejecución</string>
+    <string name="error_capture_session_failed">No se pudo iniciar la sesión de captura de pantalla.</string>
+    <string name="error_start_failed">Error al iniciar la grabación: %1$s</string>
+    <string name="error_check_permissions">Por favor, verifica los permisos</string>
+    <string name="notif_recording_title_detail">● Grabando (%1$d×%2$d · %3$dfps)</string>
+    <string name="notif_recording_text">Pausa o detén desde esta notificación.</string>
+    <string name="error_encoder_failed">Error del codificador de grabación: %1$s</string>
+    <string name="error_retry_720p">Inténtalo de nuevo en 720p / 30fps.</string>
+    <string name="error_mediastore_create_failed">Error al crear el archivo en MediaStore</string>
+    <string name="error_open_fd_failed">Error al abrir el descriptor de archivo</string>
+    <string name="notif_paused_title">⏸ Grabación en pausa (%1$s)</string>
+    <string name="notif_paused_text">Elige Reanudar o Detener.</string>
+    <string name="toast_recording_saved">¡Grabación guardada! (%1$s)</string>
+    <string name="toast_countdown">La grabación comienza en %1$ds…</string>
+    <string name="notif_action_resume">▶ Reanudar</string>
+    <string name="notif_action_stop">⏹ Detener</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">Más apps gratis de Allpick</string>
+    <string name="cross_promo_subtitle">Descarga directamente desde Google Play</string>
+    <string name="cross_promo_cta">Obtener en Google Play →</string>
+
+    <!-- Ad-Free Subscription & Billing -->
+    <string name="btn_remove_ads">✨ Quitar anuncios</string>
+    <string name="btn_ad_free_active">✓ Sin anuncios activo</string>
+    <string name="adfree_dialog_title">Quitar todos los anuncios</string>
+    <string name="adfree_dialog_subtitle">Disfruta del Grabador de Pantalla sin banners ni anuncios intersticiales.</string>
+    <string name="adfree_active_badge">✓ Suscripción Sin anuncios activa</string>
+    <string name="adfree_plan_monthly_title">Plan mensual</string>
+    <string name="adfree_plan_monthly_desc">Cobro mensual · Cancela cuando quieras en Google Play</string>
+    <string name="adfree_price_monthly_format">%1$s / mes</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / mes</string>
+    <string name="adfree_plan_yearly_title">Plan anual</string>
+    <string name="adfree_yearly_badge">50% DTO · MEJOR</string>
+    <string name="adfree_plan_yearly_desc">Ahorra 50% frente al mensual · Cancela cuando quieras en Google Play</string>
+    <string name="adfree_price_yearly_format">%1$s / año</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / año</string>
+    <string name="adfree_btn_subscribe">Suscribirse</string>
+    <string name="adfree_btn_restore">Restaurar compras</string>
+    <string name="adfree_btn_close">Cerrar</string>
+    <string name="adfree_footer_note">Las suscripciones se renuevan automáticamente a través de Google Play a menos que se cancelen al menos 24 horas antes del final del período actual.</string>
+    <string name="billing_not_ready">Preparando facturación de Google Play. Inténtalo de nuevo en un momento.</string>
+    <string name="billing_purchase_success">¡Gracias! Se han eliminado todos los anuncios.</string>
+    <string name="billing_purchase_pending">Tu pago está pendiente de confirmación. Los anuncios se eliminarán al completarse.</string>
+    <string name="billing_purchase_cancelled">Se canceló la compra de la suscripción.</string>
+    <string name="billing_purchase_failed">No se pudo completar la compra. Por favor, inténtalo de nuevo.</string>
+    <string name="billing_already_owned">Tu suscripción Sin anuncios ya está activa.</string>
+    <string name="billing_restore_active">¡Suscripción restaurada! Todos los anuncios fueron eliminados.</string>
+    <string name="billing_restore_none">No se encontró ninguna suscripción Sin anuncios activa para esta cuenta.</string>
+</resources>

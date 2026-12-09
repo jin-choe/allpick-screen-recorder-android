@@ -154,9 +154,23 @@ class MainActivityRuntimeTest {
     }
 
     @Test
-    fun allFiveLocalesLoadStringsAndLaunchMainActivityCleanly() {
-        val expectedTags = listOf("en", "ko", "zh", "ja", "hi")
+    fun allTenLocalesLoadStringsAndLaunchMainActivityCleanly() {
+        val expectedTags = listOf("en", "ko", "zh", "ja", "hi", "ru", "es", "pt", "vi", "th")
         assertEquals(expectedTags, LocaleHelper.SUPPORTED_LANGUAGES.map { it.tag })
+
+        // Verify normalizeTag resolves all 10 languages including regional variants and falls back to en
+        assertEquals("en", LocaleHelper.normalizeTag("en-US"))
+        assertEquals("ko", LocaleHelper.normalizeTag("ko_KR"))
+        assertEquals("zh", LocaleHelper.normalizeTag("zh-Hans-CN"))
+        assertEquals("ja", LocaleHelper.normalizeTag("ja-JP"))
+        assertEquals("hi", LocaleHelper.normalizeTag("hi-IN"))
+        assertEquals("ru", LocaleHelper.normalizeTag("ru-RU"))
+        assertEquals("es", LocaleHelper.normalizeTag("es-419"))
+        assertEquals("pt", LocaleHelper.normalizeTag("pt-BR"))
+        assertEquals("vi", LocaleHelper.normalizeTag("vi-VN"))
+        assertEquals("th", LocaleHelper.normalizeTag("th-TH"))
+        assertEquals("en", LocaleHelper.normalizeTag("fr-FR"))
+        assertEquals("en", LocaleHelper.normalizeTag(null))
 
         val seenTitles = mutableSetOf<String>()
         val seenNotices = mutableSetOf<String>()
@@ -218,8 +232,8 @@ class MainActivityRuntimeTest {
             RuntimeEnvironment.setQualifiers("en-w360dp-h800dp-xhdpi")
         }
 
-        assertEquals("All 5 locales must provide distinct header titles", 5, seenTitles.size)
-        assertEquals("All 5 locales must provide distinct single-app notices", 5, seenNotices.size)
+        assertEquals("All 10 locales must provide distinct header titles", 10, seenTitles.size)
+        assertEquals("All 10 locales must provide distinct single-app notices", 10, seenNotices.size)
     }
 
     @Test

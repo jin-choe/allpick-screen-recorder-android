@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">บันทึกหน้าจอ</string>
+    <string name="notif_channel_name">สถานะการบันทึกหน้าจอ</string>
+    <string name="notif_channel_desc">ความคืบหน้าการบันทึกหน้าจอและปุ่มหยุดชั่วคราว/หยุด</string>
+
+    <!-- Header & Language -->
+    <string name="header_title">Allpick บันทึกหน้าจอฟรี</string>
+    <string name="header_subtitle">ไม่มีลายน้ำ · ไม่จำกัดเวลา · เสียงภายในและไมโครโฟน</string>
+    <string name="lang_dialog_title">เลือกภาษา</string>
+    <string name="lang_button_desc">เปลี่ยนภาษา</string>
+
+    <!-- Primary Record Control Card -->
+    <string name="status_idle">● พร้อมบันทึก</string>
+    <string name="status_recording">● กำลังบันทึกหน้าจอ</string>
+    <string name="status_paused">⏸ หยุดชั่วคราว</string>
+    <string name="status_countdown">⏱ เริ่มบันทึกใน %1$d วิ…</string>
+    <string name="status_hint_default">บันทึกที่: แกลเลอรี → Movies/AllpickRecorder (HD MP4)</string>
+    <string name="status_hint_last_saved">บันทึกล่าสุด: %1$s (แชร์ไป YouTube ได้ทันทีด้านล่าง)</string>
+    <string name="btn_record_start">● เริ่มบันทึกหน้าจอ</string>
+    <string name="btn_record_stop">⏹ หยุดและบันทึกวิดีโอ</string>
+    <string name="btn_cancel_countdown">✕ ยกเลิกการนับถอยหลัง</string>
+    <string name="btn_pause">⏸ หยุดชั่วคราว</string>
+    <string name="btn_resume">▶ บันทึกต่อ</string>
+    <string name="btn_overlay_permission">เปิดปุ่มควบคุมแบบลอย (แสดงทับแอปอื่น)</string>
+
+    <!-- Video & Audio Quality Settings Card -->
+    <string name="section_quality_audio">ตั้งค่าวิดีโอและเสียง</string>
+    <string name="label_resolution">ความละเอียด</string>
+    <string name="res_720p">720p HD</string>
+    <string name="res_1080p">1080p FHD</string>
+    <string name="res_native">HD ต้นฉบับ</string>
+
+    <string name="label_fps">อัตราเฟรม (FPS)</string>
+    <string name="fps_24">24 fps</string>
+    <string name="fps_30">30 fps</string>
+    <string name="fps_60">60 fps</string>
+
+    <string name="label_bitrate">บิตเรต (ความคมชัด)</string>
+    <string name="bitrate_4m">4M</string>
+    <string name="bitrate_8m">8M</string>
+    <string name="bitrate_12m">12M</string>
+    <string name="bitrate_16m">16M</string>
+
+    <string name="label_audio_source">แหล่งเสียง (เสียงภายในสำหรับ Android 10+)</string>
+    <string name="audio_mute">ปิดเสียง</string>
+    <string name="audio_mic">ไมโครโฟน (เสียงพูด)</string>
+    <string name="audio_internal">เสียงภายใน (แอป/เกม)</string>
+    <string name="audio_both">ภายใน + ไมค์</string>
+
+    <string name="label_countdown">นับถอยหลังก่อนเริ่ม</string>
+    <string name="countdown_instant">เริ่มทันที</string>
+    <string name="countdown_3s">3 วินาที</string>
+    <string name="countdown_5s">5 วินาที</string>
+
+    <!-- Control Options Card -->
+    <string name="section_controls">ตัวเลือกการควบคุม</string>
+    <string name="switch_fullscreen_capture">บันทึกเฉพาะเต็มหน้าจอ (รวมแถบลอยและโอเวอร์เลย์ แนะนำ)</string>
+    <string name="notice_single_app_capture">💡 หากต้องการใช้ \"บันทึกแอปเดียว\" ให้ปิดสวิตช์ \"บันทึกเฉพาะเต็มหน้าจอ\" ด้านบน (หากเปิดอยู่ หน้าต่างขอสิทธิ์จะแสดง \"แชร์แอปเดียว - ไม่รองรับ\" แต่เริ่มได้ตามปกติเพื่อบันทึกเต็มหน้าจอ)</string>
+    <string name="switch_floating_bubble">แสดงแถบควบคุมแบบลอย (หยุดชั่วคราว · หยุด · ย่อ)</string>
+    <string name="switch_shake_stop">เขย่าโทรศัพท์เพื่อหยุดบันทึก</string>
+    <string name="switch_screen_off_stop">บันทึกและหยุดอัตโนมัติเมื่อปิดหน้าจอ</string>
+
+    <!-- Recordings Library Card -->
+    <string name="recordings_title_initial">วิดีโอที่บันทึกไว้ (0)</string>
+    <string name="recordings_title_format">วิดีโอที่บันทึกไว้ (%1$d)</string>
+    <string name="btn_refresh">รีเฟรช</string>
+    <string name="recordings_empty">ยังไม่มีวิดีโอที่บันทึกไว้\nแตะ [● เริ่มบันทึกหน้าจอ] ด้านบนเพื่อบันทึกวิดีโอแรกของคุณ!</string>
+    <string name="btn_play">▶ เล่น</string>
+    <string name="btn_share">YouTube / แชร์</string>
+    <string name="btn_delete">ลบ</string>
+    <string name="btn_cancel">ยกเลิก</string>
+
+    <!-- Footer -->
+    <string name="footer_info_format">Allpick บันทึกหน้าจอ v%1$s · วิดีโอถูกบันทึกในเครื่อง 100%%\nเว็บไซต์ทางการ: tools.allpick.org/screen-recorder/</string>
+    <string name="privacy_policy_link">ดูนโยบายความเป็นส่วนตัว</string>
+
+    <!-- MainActivity Toasts & Dialogs -->
+    <string name="toast_capture_cancelled">ยกเลิกสิทธิ์การบันทึกหน้าจอแล้ว</string>
+    <string name="toast_overlay_settings_hint">โปรดอนุญาตที่ การตั้งค่า → แอป → แสดงทับแอปอื่น</string>
+    <string name="toast_internal_audio_requires_q">การบันทึกเสียงภายในต้องใช้ Android 10 ขึ้นไป</string>
+    <string name="toast_both_audio_requires_q">การบันทึกเสียงภายในพร้อมไมโครโฟนต้องใช้ Android 10 ขึ้นไป</string>
+    <string name="toast_fullscreen_on">เปิดบันทึกเฉพาะเต็มหน้าจอแล้ว (ปิดสวิตช์นี้หากต้องการบันทึกแอปเดียว)</string>
+    <string name="toast_fullscreen_off">ปิดบันทึกเฉพาะเต็มหน้าจอแล้ว (สามารถเลือก \"แชร์แอปเดียว\" เมื่อเริ่มบันทึกได้)</string>
+    <string name="toast_fullscreen_prompt_notice">ล็อกการบันทึกเต็มหน้าจออยู่ · หากต้องการบันทึกแอปเดียว ให้ปิด \"บันทึกเฉพาะเต็มหน้าจอ\" ที่หน้าหลัก</string>
+    <string name="chooser_play_video">เลือกแอปเล่นวิดีโอ</string>
+    <string name="toast_no_video_player">ไม่พบแอปสำหรับเล่นวิดีโอนี้</string>
+    <string name="chooser_share_video">แชร์ไปยัง YouTube หรือแอปอื่น</string>
+    <string name="toast_no_share_app">ไม่พบแอปสำหรับแชร์วิดีโอนี้</string>
+    <string name="dialog_delete_title">ลบวิดีโอที่บันทึก</string>
+    <string name="dialog_delete_message">ลบ \'%1$s\' หรือไม่?</string>
+    <string name="toast_deleted">ลบแล้ว</string>
+    <string name="toast_delete_in_gallery">โปรดลบวิดีโอนี้ในแอปแกลเลอรีของคุณ</string>
+
+    <!-- ScreenRecordService Notifications & Messages -->
+    <string name="error_no_capture_permission_data">ไม่พบข้อมูลสิทธิ์การจับภาพหน้าจอ</string>
+    <string name="notif_preparing_title">กำลังเตรียมบันทึกหน้าจอ…</string>
+    <string name="notif_preparing_text">Allpick บันทึกหน้าจอกำลังทำงาน</string>
+    <string name="error_capture_session_failed">ไม่สามารถเริ่มเซสชันการจับภาพหน้าจอได้</string>
+    <string name="error_start_failed">เริ่มบันทึกไม่สำเร็จ: %1$s</string>
+    <string name="error_check_permissions">โปรดตรวจสอบสิทธิ์การใช้งาน</string>
+    <string name="notif_recording_title_detail">● กำลังบันทึก (%1$d×%2$d · %3$dfps)</string>
+    <string name="notif_recording_text">หยุดชั่วคราวหรือหยุดได้จากการแจ้งเตือนนี้</string>
+    <string name="error_encoder_failed">ข้อผิดพลาดตัวเข้ารหัสวิดีโอ: %1$s</string>
+    <string name="error_retry_720p">โปรดลองใหม่อีกครั้งที่ 720p / 30fps</string>
+    <string name="error_mediastore_create_failed">สร้างไฟล์ MediaStore ไม่สำเร็จ</string>
+    <string name="error_open_fd_failed">เปิดตัวระบุไฟล์ไม่สำเร็จ</string>
+    <string name="notif_paused_title">⏸ หยุดบันทึกชั่วคราว (%1$s)</string>
+    <string name="notif_paused_text">เลือก บันทึกต่อ หรือ หยุด</string>
+    <string name="toast_recording_saved">บันทึกวิดีโอแล้ว! (%1$s)</string>
+    <string name="toast_countdown">เริ่มบันทึกใน %1$d วิ…</string>
+    <string name="notif_action_resume">▶ บันทึกต่อ</string>
+    <string name="notif_action_stop">⏹ หยุด</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">แอปฟรีอื่นๆ จาก Allpick</string>
+    <string name="cross_promo_subtitle">ดาวน์โหลดได้ทันทีจาก Google Play</string>
+    <string name="cross_promo_cta">ดาวน์โหลดบน Google Play →</string>
+
+    <!-- Ad-Free Subscription & Billing -->
+    <string name="btn_remove_ads">✨ ลบโฆษณา</string>
+    <string name="btn_ad_free_active">✓ ใช้งานแบบไม่มีโฆษณา</string>
+    <string name="adfree_dialog_title">ลบโฆษณาทั้งหมด</string>
+    <string name="adfree_dialog_subtitle">ใช้งานบันทึกหน้าจอได้อย่างลื่นไหล ไม่มีแบนเนอร์และโฆษณาคั่น</string>
+    <string name="adfree_active_badge">✓ สมาชิกไม่มีโฆษณากำลังใช้งานอยู่</string>
+    <string name="adfree_plan_monthly_title">แพ็กเกจรายเดือน</string>
+    <string name="adfree_plan_monthly_desc">เรียกเก็บรายเดือน · ยกเลิกได้ทุกเมื่อบน Google Play</string>
+    <string name="adfree_price_monthly_format">%1$s / เดือน</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / เดือน</string>
+    <string name="adfree_plan_yearly_title">แพ็กเกจรายปี</string>
+    <string name="adfree_yearly_badge">ลด 50% · คุ้มที่สุด</string>
+    <string name="adfree_plan_yearly_desc">ประหยัด 50% เมื่อเทียบกับรายเดือน · ยกเลิกได้ทุกเมื่อบน Google Play</string>
+    <string name="adfree_price_yearly_format">%1$s / ปี</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / ปี</string>
+    <string name="adfree_btn_subscribe">สมัครสมาชิก</string>
+    <string name="adfree_btn_restore">กู้คืนการซื้อ</string>
+    <string name="adfree_btn_close">ปิด</string>
+    <string name="adfree_footer_note">การสมัครสมาชิกจะต่ออายุอัตโนมัติผ่าน Google Play เว้นแต่จะยกเลิกอย่างน้อย 24 ชั่วโมงก่อนสิ้นสุดรอบปัจจุบัน</string>
+    <string name="billing_not_ready">กำลังเตรียมระบบชำระเงิน Google Play โปรดลองอีกครั้งในอีกสักครู่</string>
+    <string name="billing_purchase_success">ขอบคุณ! ลบโฆษณาทั้งหมดเรียบร้อยแล้ว</string>
+    <string name="billing_purchase_pending">การชำระเงินของคุณอยู่ระหว่างรอยืนยัน โฆษณาจะถูกลบเมื่อเสร็จสมบูรณ์</string>
+    <string name="billing_purchase_cancelled">ยกเลิกการสมัครสมาชิกแล้ว</string>
+    <string name="billing_purchase_failed">ไม่สามารถดำเนินการซื้อให้เสร็จสมบูรณ์ได้ โปรดลองอีกครั้ง</string>
+    <string name="billing_already_owned">คุณใช้งานแพ็กเกจไม่มีโฆษณาอยู่แล้ว</string>
+    <string name="billing_restore_active">กู้คืนการสมัครสมาชิกแล้ว! ลบโฆษณาทั้งหมดแล้ว</string>
+    <string name="billing_restore_none">ไม่พบการสมัครสมาชิกแบบไม่มีโฆษณาที่ใช้งานอยู่สำหรับบัญชีนี้</string>
+</resources>

@@ -19,8 +19,23 @@ object LocaleHelper {
         AppLanguage(tag = "ko", shortLabel = "KO", nativeLabel = "한국어"),
         AppLanguage(tag = "zh", shortLabel = "中文", nativeLabel = "中文 (简体)"),
         AppLanguage(tag = "ja", shortLabel = "日本語", nativeLabel = "日本語"),
-        AppLanguage(tag = "hi", shortLabel = "हिन्दी", nativeLabel = "हिन्दी")
+        AppLanguage(tag = "hi", shortLabel = "हिन्दी", nativeLabel = "हिन्दी"),
+        AppLanguage(tag = "ru", shortLabel = "RU", nativeLabel = "Русский"),
+        AppLanguage(tag = "es", shortLabel = "ES", nativeLabel = "Español"),
+        AppLanguage(tag = "pt", shortLabel = "PT", nativeLabel = "Português"),
+        AppLanguage(tag = "vi", shortLabel = "VI", nativeLabel = "Tiếng Việt"),
+        AppLanguage(tag = "th", shortLabel = "ไทย", nativeLabel = "ไทย")
     )
+
+    fun normalizeTag(rawTag: String?): String {
+        val normalized = rawTag
+            ?.trim()
+            ?.replace('_', '-')
+            ?.lowercase(Locale.ROOT)
+            .orEmpty()
+        val primary = normalized.substringBefore('-')
+        return SUPPORTED_LANGUAGES.firstOrNull { it.tag == primary }?.tag ?: "en"
+    }
 
     fun currentLanguageTag(context: Context? = null): String {
         val appLocales = AppCompatDelegate.getApplicationLocales()
@@ -31,8 +46,7 @@ object LocaleHelper {
                 if (!it.isEmpty) it[0] else null
             } ?: Locale.getDefault()
         }
-        val lang = activeLocale?.language?.lowercase(Locale.ROOT).orEmpty()
-        return SUPPORTED_LANGUAGES.firstOrNull { it.tag == lang }?.tag ?: "en"
+        return normalizeTag(activeLocale?.toLanguageTag() ?: activeLocale?.language)
     }
 
     fun currentLanguage(context: Context? = null): AppLanguage {
@@ -45,7 +59,7 @@ object LocaleHelper {
     }
 
     fun applyLanguage(tag: String) {
-        val safeTag = SUPPORTED_LANGUAGES.firstOrNull { it.tag == tag }?.tag ?: "en"
+        val safeTag = normalizeTag(tag)
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(safeTag))
     }
 

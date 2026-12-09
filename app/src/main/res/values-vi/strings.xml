@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Quay Màn Hình</string>
+    <string name="notif_channel_name">Trạng thái quay màn hình</string>
+    <string name="notif_channel_desc">Tiến trình quay màn hình và nút điều khiển tạm dừng/dừng</string>
+
+    <!-- Header & Language -->
+    <string name="header_title">Allpick Quay Màn Hình Miễn Phí</string>
+    <string name="header_subtitle">Không hình mờ · Không giới hạn thời gian · Âm thanh nội bộ &amp; mic</string>
+    <string name="lang_dialog_title">Chọn ngôn ngữ</string>
+    <string name="lang_button_desc">Đổi ngôn ngữ</string>
+
+    <!-- Primary Record Control Card -->
+    <string name="status_idle">● Sẵn sàng quay</string>
+    <string name="status_recording">● Đang quay màn hình</string>
+    <string name="status_paused">⏸ Đã tạm dừng</string>
+    <string name="status_countdown">⏱ Bắt đầu sau %1$d giây…</string>
+    <string name="status_hint_default">Lưu tại: Bộ sưu tập → Movies/AllpickRecorder (HD MP4)</string>
+    <string name="status_hint_last_saved">Lưu gần nhất: %1$s (Chia sẻ trực tiếp lên YouTube bên dưới)</string>
+    <string name="btn_record_start">● Bắt đầu quay màn hình</string>
+    <string name="btn_record_stop">⏹ Dừng &amp; lưu bản quay</string>
+    <string name="btn_cancel_countdown">✕ Hủy đếm ngược</string>
+    <string name="btn_pause">⏸ Tạm dừng</string>
+    <string name="btn_resume">▶ Tiếp tục quay</string>
+    <string name="btn_overlay_permission">Bật nút điều khiển nổi (Hiển thị trên ứng dụng khác)</string>
+
+    <!-- Video & Audio Quality Settings Card -->
+    <string name="section_quality_audio">Cài đặt video &amp; âm thanh</string>
+    <string name="label_resolution">Độ phân giải</string>
+    <string name="res_720p">720p HD</string>
+    <string name="res_1080p">1080p FHD</string>
+    <string name="res_native">HD gốc</string>
+
+    <string name="label_fps">Tốc độ khung hình (FPS)</string>
+    <string name="fps_24">24 fps</string>
+    <string name="fps_30">30 fps</string>
+    <string name="fps_60">60 fps</string>
+
+    <string name="label_bitrate">Tốc độ bit (Độ sắc nét)</string>
+    <string name="bitrate_4m">4M</string>
+    <string name="bitrate_8m">8M</string>
+    <string name="bitrate_12m">12M</string>
+    <string name="bitrate_16m">16M</string>
+
+    <string name="label_audio_source">Nguồn âm thanh (Âm thanh nội bộ Android 10+)</string>
+    <string name="audio_mute">Tắt tiếng</string>
+    <string name="audio_mic">Micrô (Giọng nói)</string>
+    <string name="audio_internal">Nội bộ (Ứng dụng/Game)</string>
+    <string name="audio_both">Nội bộ + Micrô</string>
+
+    <string name="label_countdown">Đếm ngược bắt đầu</string>
+    <string name="countdown_instant">Ngay lập tức</string>
+    <string name="countdown_3s">3 giây</string>
+    <string name="countdown_5s">5 giây</string>
+
+    <!-- Control Options Card -->
+    <string name="section_controls">Tùy chọn điều khiển</string>
+    <string name="switch_fullscreen_capture">Chỉ quay toàn màn hình (gồm thanh nổi &amp; lớp phủ, khuyên dùng)</string>
+    <string name="notice_single_app_capture">💡 Để dùng \"Quay một ứng dụng\", hãy tắt mục \"Chỉ quay toàn màn hình\" ở trên. (Khi đang BẬT, hộp thoại quyền hiển thị \"Chia sẻ một ứng dụng - Không hỗ trợ\"; bắt đầu như vậy vẫn quay toàn màn hình bình thường.)</string>
+    <string name="switch_floating_bubble">Hiển thị thanh điều khiển nổi (Tạm dừng · Dừng · Thu gọn)</string>
+    <string name="switch_shake_stop">Lắc điện thoại để dừng quay</string>
+    <string name="switch_screen_off_stop">Tự động lưu &amp; dừng khi tắt màn hình</string>
+
+    <!-- Recordings Library Card -->
+    <string name="recordings_title_initial">Video đã quay (0)</string>
+    <string name="recordings_title_format">Video đã quay (%1$d)</string>
+    <string name="btn_refresh">Làm mới</string>
+    <string name="recordings_empty">Chưa có video nào.\nNhấn [● Bắt đầu quay màn hình] ở trên để quay video đầu tiên của bạn!</string>
+    <string name="btn_play">▶ Phát</string>
+    <string name="btn_share">YouTube / Chia sẻ</string>
+    <string name="btn_delete">Xóa</string>
+    <string name="btn_cancel">Hủy</string>
+
+    <!-- Footer -->
+    <string name="footer_info_format">Allpick Quay Màn Hình v%1$s · Video được lưu cục bộ 100%% trên thiết bị\nTrang chủ: tools.allpick.org/screen-recorder/</string>
+    <string name="privacy_policy_link">Xem chính sách quyền riêng tư</string>
+
+    <!-- MainActivity Toasts & Dialogs -->
+    <string name="toast_capture_cancelled">Đã hủy quyền quay màn hình.</string>
+    <string name="toast_overlay_settings_hint">Vui lòng cho phép trong Cài đặt → Ứng dụng → Hiển thị trên ứng dụng khác.</string>
+    <string name="toast_internal_audio_requires_q">Ghi âm thanh nội bộ yêu cầu Android 10 trở lên.</string>
+    <string name="toast_both_audio_requires_q">Ghi đồng thời âm thanh nội bộ và micrô yêu cầu Android 10 trở lên.</string>
+    <string name="toast_fullscreen_on">Chỉ quay toàn màn hình BẬT (tắt mục này để quay một ứng dụng)</string>
+    <string name="toast_fullscreen_off">Chỉ quay toàn màn hình TẮT (bạn cũng có thể chọn \"Chia sẻ một ứng dụng\" khi bắt đầu)</string>
+    <string name="toast_fullscreen_prompt_notice">Đang khóa quay toàn màn hình · Để quay một ứng dụng, hãy tắt \"Chỉ quay toàn màn hình\" trên màn hình chính.</string>
+    <string name="chooser_play_video">Chọn trình phát video</string>
+    <string name="toast_no_video_player">Không tìm thấy ứng dụng để phát video này.</string>
+    <string name="chooser_share_video">Chia sẻ lên YouTube hoặc ứng dụng khác</string>
+    <string name="toast_no_share_app">Không tìm thấy ứng dụng để chia sẻ video này.</string>
+    <string name="dialog_delete_title">Xóa bản quay</string>
+    <string name="dialog_delete_message">Xóa \'%1$s\'?</string>
+    <string name="toast_deleted">Đã xóa.</string>
+    <string name="toast_delete_in_gallery">Vui lòng xóa video này trong ứng dụng Bộ sưu tập.</string>
+
+    <!-- ScreenRecordService Notifications & Messages -->
+    <string name="error_no_capture_permission_data">Thiếu dữ liệu quyền ghi màn hình.</string>
+    <string name="notif_preparing_title">Đang chuẩn bị quay màn hình…</string>
+    <string name="notif_preparing_text">Allpick Quay Màn Hình đang chạy</string>
+    <string name="error_capture_session_failed">Không thể bắt đầu phiên ghi màn hình.</string>
+    <string name="error_start_failed">Lỗi khi bắt đầu quay: %1$s</string>
+    <string name="error_check_permissions">Vui lòng kiểm tra quyền</string>
+    <string name="notif_recording_title_detail">● Đang quay (%1$d×%2$d · %3$dfps)</string>
+    <string name="notif_recording_text">Tạm dừng hoặc dừng từ thông báo này.</string>
+    <string name="error_encoder_failed">Lỗi bộ mã hóa quay: %1$s</string>
+    <string name="error_retry_720p">Vui lòng thử lại ở mức 720p / 30fps.</string>
+    <string name="error_mediastore_create_failed">Không thể tạo tệp MediaStore</string>
+    <string name="error_open_fd_failed">Không thể mở bộ mô tả tệp</string>
+    <string name="notif_paused_title">⏸ Đã tạm dừng quay (%1$s)</string>
+    <string name="notif_paused_text">Chọn Tiếp tục hoặc Dừng.</string>
+    <string name="toast_recording_saved">Đã lưu bản quay! (%1$s)</string>
+    <string name="toast_countdown">Bắt đầu quay sau %1$d giây…</string>
+    <string name="notif_action_resume">▶ Tiếp tục</string>
+    <string name="notif_action_stop">⏹ Dừng</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">Thêm ứng dụng miễn phí từ Allpick</string>
+    <string name="cross_promo_subtitle">Tải trực tiếp từ Google Play</string>
+    <string name="cross_promo_cta">Tải trên Google Play →</string>
+
+    <!-- Ad-Free Subscription & Billing -->
+    <string name="btn_remove_ads">✨ Xóa quảng cáo</string>
+    <string name="btn_ad_free_active">✓ Đã tắt quảng cáo</string>
+    <string name="adfree_dialog_title">Xóa toàn bộ quảng cáo</string>
+    <string name="adfree_dialog_subtitle">Trải nghiệm Quay Màn Hình không có biểu ngữ và quảng cáo toàn màn hình.</string>
+    <string name="adfree_active_badge">✓ Gói Không quảng cáo đang hoạt động</string>
+    <string name="adfree_plan_monthly_title">Gói hàng tháng</string>
+    <string name="adfree_plan_monthly_desc">Thanh toán hàng tháng · Hủy bất cứ lúc nào trên Google Play</string>
+    <string name="adfree_price_monthly_format">%1$s / tháng</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / tháng</string>
+    <string name="adfree_plan_yearly_title">Gói hàng năm</string>
+    <string name="adfree_yearly_badge">GIẢM 50% · TỐT NHẤT</string>
+    <string name="adfree_plan_yearly_desc">Tiết kiệm 50% so với gói tháng · Hủy bất cứ lúc nào trên Google Play</string>
+    <string name="adfree_price_yearly_format">%1$s / năm</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / năm</string>
+    <string name="adfree_btn_subscribe">Đăng ký</string>
+    <string name="adfree_btn_restore">Khôi phục giao dịch</string>
+    <string name="adfree_btn_close">Đóng</string>
+    <string name="adfree_footer_note">Gói đăng ký sẽ tự động gia hạn qua Google Play trừ khi bạn hủy ít nhất 24 giờ trước khi kết thúc chu kỳ hiện tại.</string>
+    <string name="billing_not_ready">Hệ thống thanh toán Google Play đang chuẩn bị. Vui lòng thử lại sau giây lát.</string>
+    <string name="billing_purchase_success">Cảm ơn bạn! Toàn bộ quảng cáo đã được xóa.</string>
+    <string name="billing_purchase_pending">Thanh toán của bạn đang chờ xác nhận. Quảng cáo sẽ tự động tắt khi hoàn tất.</string>
+    <string name="billing_purchase_cancelled">Đã hủy đăng ký mua gói.</string>
+    <string name="billing_purchase_failed">Không thể hoàn tất giao dịch. Vui lòng thử lại.</string>
+    <string name="billing_already_owned">Gói Không quảng cáo của bạn đã được kích hoạt.</string>
+    <string name="billing_restore_active">Đã khôi phục gói đăng ký! Toàn bộ quảng cáo đã được xóa.</string>
+    <string name="billing_restore_none">Không tìm thấy gói Không quảng cáo nào đang hoạt động cho tài khoản này.</string>
+</resources>

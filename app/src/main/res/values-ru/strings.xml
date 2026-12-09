@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Запись экрана</string>
+    <string name="notif_channel_name">Статус записи экрана</string>
+    <string name="notif_channel_desc">Ход записи экрана и кнопки паузы/остановки</string>
+
+    <!-- Header & Language -->
+    <string name="header_title">Allpick Бесплатная запись экрана</string>
+    <string name="header_subtitle">Без водяного знака · Без лимита · Внутр. звук и микрофон</string>
+    <string name="lang_dialog_title">Выбрать язык</string>
+    <string name="lang_button_desc">Сменить язык</string>
+
+    <!-- Primary Record Control Card -->
+    <string name="status_idle">● Готово к записи</string>
+    <string name="status_recording">● Идёт запись экрана</string>
+    <string name="status_paused">⏸ Пауза</string>
+    <string name="status_countdown">⏱ Старт через %1$d с…</string>
+    <string name="status_hint_default">Сохраняется в: Галерея → Movies/AllpickRecorder (HD MP4)</string>
+    <string name="status_hint_last_saved">Последняя запись: %1$s (Поделиться на YouTube ниже)</string>
+    <string name="btn_record_start">● Начать запись экрана</string>
+    <string name="btn_record_stop">⏹ Остановить и сохранить</string>
+    <string name="btn_cancel_countdown">✕ Отменить отсчёт</string>
+    <string name="btn_pause">⏸ Пауза</string>
+    <string name="btn_resume">▶ Продолжить запись</string>
+    <string name="btn_overlay_permission">Включить плавающие кнопки (Поверх других приложений)</string>
+
+    <!-- Video & Audio Quality Settings Card -->
+    <string name="section_quality_audio">Настройки видео и аудио</string>
+    <string name="label_resolution">Разрешение</string>
+    <string name="res_720p">720p HD</string>
+    <string name="res_1080p">1080p FHD</string>
+    <string name="res_native">Исходное HD</string>
+
+    <string name="label_fps">Частота кадров (FPS)</string>
+    <string name="fps_24">24 fps</string>
+    <string name="fps_30">30 fps</string>
+    <string name="fps_60">60 fps</string>
+
+    <string name="label_bitrate">Битрейт (чёткость)</string>
+    <string name="bitrate_4m">4M</string>
+    <string name="bitrate_8m">8M</string>
+    <string name="bitrate_12m">12M</string>
+    <string name="bitrate_16m">16M</string>
+
+    <string name="label_audio_source">Источник звука (Android 10+ внутренний звук)</string>
+    <string name="audio_mute">Без звука</string>
+    <string name="audio_mic">Микрофон (голос)</string>
+    <string name="audio_internal">Внутренний (приложения/игры)</string>
+    <string name="audio_both">Внутренний + микрофон</string>
+
+    <string name="label_countdown">Обратный отсчёт</string>
+    <string name="countdown_instant">Сразу</string>
+    <string name="countdown_3s">3 сек</string>
+    <string name="countdown_5s">5 сек</string>
+
+    <!-- Control Options Card -->
+    <string name="section_controls">Параметры управления</string>
+    <string name="switch_fullscreen_capture">Записывать только весь экран (включая плавающую панель и оверлеи, реком.)</string>
+    <string name="notice_single_app_capture">💡 Чтобы использовать «Запись одного приложения», отключите переключатель «Записывать только весь экран» выше. (Когда он включён, в системном окне отображается «Поделиться одним приложением — Не поддерживается»; запуск как есть нормально запишет весь экран.)</string>
+    <string name="switch_floating_bubble">Показывать плавающую панель (Пауза · Стоп · Свернуть)</string>
+    <string name="switch_shake_stop">Встряхнуть телефон для остановки записи</string>
+    <string name="switch_screen_off_stop">Автосохранение и остановка при выключении экрана</string>
+
+    <!-- Recordings Library Card -->
+    <string name="recordings_title_initial">Мои записи (0)</string>
+    <string name="recordings_title_format">Мои записи (%1$d)</string>
+    <string name="btn_refresh">Обновить</string>
+    <string name="recordings_empty">Записей пока нет.\nНажмите [● Начать запись экрана] выше, чтобы снять первое видео!</string>
+    <string name="btn_play">▶ Воспроизв.</string>
+    <string name="btn_share">YouTube / Поделиться</string>
+    <string name="btn_delete">Удалить</string>
+    <string name="btn_cancel">Отмена</string>
+
+    <!-- Footer -->
+    <string name="footer_info_format">Allpick Запись экрана v%1$s · Видео на 100%% сохраняются локально на устройстве\nОфициальный сайт: tools.allpick.org/screen-recorder/</string>
+    <string name="privacy_policy_link">Политика конфиденциальности</string>
+
+    <!-- MainActivity Toasts & Dialogs -->
+    <string name="toast_capture_cancelled">Разрешение на запись экрана отменено.</string>
+    <string name="toast_overlay_settings_hint">Разрешите в Настройки → Приложения → Поверх других приложений.</string>
+    <string name="toast_internal_audio_requires_q">Для записи внутреннего звука требуется Android 10 или выше.</string>
+    <string name="toast_both_audio_requires_q">Для одновременной записи внутреннего звука и микрофона требуется Android 10 или выше.</string>
+    <string name="toast_fullscreen_on">Запись только всего экрана ВКЛ (отключите, чтобы записывать одно приложение)</string>
+    <string name="toast_fullscreen_off">Запись только всего экрана ВЫКЛ (при запуске можно выбрать «Поделиться одним приложением»)</string>
+    <string name="toast_fullscreen_prompt_notice">Зафиксирована запись всего экрана · Для записи одного приложения отключите «Записывать только весь экран» на главном экране.</string>
+    <string name="chooser_play_video">Выберите видеоплеер</string>
+    <string name="toast_no_video_player">Не найдено приложение для воспроизведения этого видео.</string>
+    <string name="chooser_share_video">Поделиться на YouTube или в другом приложении</string>
+    <string name="toast_no_share_app">Не найдено приложение для отправки этого видео.</string>
+    <string name="dialog_delete_title">Удалить запись</string>
+    <string name="dialog_delete_message">Удалить «%1$s»?</string>
+    <string name="toast_deleted">Удалено.</string>
+    <string name="toast_delete_in_gallery">Пожалуйста, удалите это видео в приложении «Галерея».</string>
+
+    <!-- ScreenRecordService Notifications & Messages -->
+    <string name="error_no_capture_permission_data">Отсутствуют данные разрешения на захват экрана.</string>
+    <string name="notif_preparing_title">Подготовка записи экрана…</string>
+    <string name="notif_preparing_text">Allpick Запись экрана работает</string>
+    <string name="error_capture_session_failed">Не удалось запустить сеанс захвата экрана.</string>
+    <string name="error_start_failed">Ошибка запуска записи: %1$s</string>
+    <string name="error_check_permissions">Проверьте разрешения</string>
+    <string name="notif_recording_title_detail">● Запись (%1$d×%2$d · %3$dfps)</string>
+    <string name="notif_recording_text">Приостановите или остановите из этого уведомления.</string>
+    <string name="error_encoder_failed">Ошибка кодировщика записи: %1$s</string>
+    <string name="error_retry_720p">Попробуйте снова с параметрами 720p / 30fps.</string>
+    <string name="error_mediastore_create_failed">Не удалось создать файл MediaStore</string>
+    <string name="error_open_fd_failed">Не удалось открыть файловый дескриптор</string>
+    <string name="notif_paused_title">⏸ Запись на паузе (%1$s)</string>
+    <string name="notif_paused_text">Выберите «Продолжить» или «Стоп».</string>
+    <string name="toast_recording_saved">Запись сохранена! (%1$s)</string>
+    <string name="toast_countdown">Запись начнётся через %1$d с…</string>
+    <string name="notif_action_resume">▶ Продолжить</string>
+    <string name="notif_action_stop">⏹ Стоп</string>
+
+    <!-- Cross-Promo -->
+    <string name="cross_promo_title">Другие бесплатные приложения Allpick</string>
+    <string name="cross_promo_subtitle">Скачивайте напрямую из Google Play</string>
+    <string name="cross_promo_cta">Скачать в Google Play →</string>
+
+    <!-- Ad-Free Subscription & Billing -->
+    <string name="btn_remove_ads">✨ Убрать рекламу</string>
+    <string name="btn_ad_free_active">✓ Без рекламы активно</string>
+    <string name="adfree_dialog_title">Убрать всю рекламу</string>
+    <string name="adfree_dialog_subtitle">Пользуйтесь Записью экрана без баннеров и полноэкранной рекламы.</string>
+    <string name="adfree_active_badge">✓ Подписка «Без рекламы» активна</string>
+    <string name="adfree_plan_monthly_title">Месячный план</string>
+    <string name="adfree_plan_monthly_desc">Ежемесячная оплата · Отмена в любое время в Google Play</string>
+    <string name="adfree_price_monthly_format">%1$s / мес</string>
+    <string name="adfree_price_monthly_fallback">₩5,000 / мес</string>
+    <string name="adfree_plan_yearly_title">Годовой план</string>
+    <string name="adfree_yearly_badge">СКИДКА 50% · ВЫГОДНО</string>
+    <string name="adfree_plan_yearly_desc">Экономия 50% к месячному · Отмена в любое время в Google Play</string>
+    <string name="adfree_price_yearly_format">%1$s / год</string>
+    <string name="adfree_price_yearly_fallback">₩30,000 / год</string>
+    <string name="adfree_btn_subscribe">Подписаться</string>
+    <string name="adfree_btn_restore">Восстановить покупки</string>
+    <string name="adfree_btn_close">Закрыть</string>
+    <string name="adfree_footer_note">Подписка автоматически продлевается через Google Play, если не отменить её минимум за 24 часа до конца текущего периода.</string>
+    <string name="billing_not_ready">Оплата Google Play подготавливается. Попробуйте снова через мгновение.</string>
+    <string name="billing_purchase_success">Спасибо! Вся реклама отключена.</string>
+    <string name="billing_purchase_pending">Платёж ожидает подтверждения. Реклама исчезнет сразу после завершения.</string>
+    <string name="billing_purchase_cancelled">Оформление подписки отменено.</string>
+    <string name="billing_purchase_failed">Не удалось завершить покупку. Пожалуйста, попробуйте снова.</string>
+    <string name="billing_already_owned">Ваша подписка «Без рекламы» уже активна.</string>
+    <string name="billing_restore_active">Подписка восстановлена! Вся реклама отключена.</string>
+    <string name="billing_restore_none">Для этого аккаунта не найдено активной подписки «Без рекламы».</string>
+</resources>
