@@ -78,8 +78,10 @@ object AdFreeDialog {
             desc = activity.getString(R.string.adfree_plan_monthly_desc),
             badgeText = null,
             highlighted = false,
+            enabled = !isAdFree,
             dp = ::dp
         ) {
+            if (AdFreeBillingManager.isAdFree(activity)) return@buildPlanCard
             AdFreeBillingManager.launchSubscription(
                 activity,
                 AdFreeBillingManager.BASE_PLAN_MONTHLY
@@ -99,8 +101,10 @@ object AdFreeDialog {
             desc = activity.getString(R.string.adfree_plan_yearly_desc),
             badgeText = activity.getString(R.string.adfree_yearly_badge),
             highlighted = true,
+            enabled = !isAdFree,
             dp = ::dp
         ) {
+            if (AdFreeBillingManager.isAdFree(activity)) return@buildPlanCard
             AdFreeBillingManager.launchSubscription(
                 activity,
                 AdFreeBillingManager.BASE_PLAN_YEARLY
@@ -123,7 +127,7 @@ object AdFreeDialog {
 
         scrollView.addView(root)
 
-        MaterialAlertDialogBuilder(activity)
+        val dialog = MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.adfree_dialog_title)
             .setView(scrollView)
             .setNeutralButton(R.string.adfree_btn_restore) { _, _ ->
@@ -140,7 +144,19 @@ object AdFreeDialog {
                 }
             }
             .setPositiveButton(R.string.adfree_btn_close, null)
-            .show()
+            .create()
+
+        val purchaseListener: (Boolean) -> Unit = { nowAdFree ->
+            if (nowAdFree && !isAdFree && dialog.isShowing && !activity.isFinishing && !activity.isDestroyed) {
+                onStatusChanged?.invoke()
+                dialog.dismiss()
+            }
+        }
+        AdFreeBillingManager.addListener(purchaseListener)
+        dialog.setOnDismissListener {
+            AdFreeBillingManager.removeListener(purchaseListener)
+        }
+        dialog.show()
     }
 
     private fun buildPlanCard(
@@ -150,11 +166,13 @@ object AdFreeDialog {
         desc: String,
         badgeText: String?,
         highlighted: Boolean,
+        enabled: Boolean,
         dp: (Int) -> Int,
         onSubscribeClick: () -> Unit
     ): LinearLayout {
         val card = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
+            alpha = if (enabled) 1f else 0.55f
             background = GradientDrawable().apply {
                 cornerRadius = dp(14).toFloat()
                 setColor(if (highlighted) Color.parseColor("#FFF1F2") else Color.parseColor("#F8FAFC"))
@@ -247,7 +265,11 @@ object AdFreeDialog {
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT
             )
-            setOnClickListener { onSubscribeClick() }
+            isEnabled = enabled
+            isClickable = enabled
+            if (enabled) {
+                setOnClickListener { onSubscribeClick() }
+            }
         }
         card.addView(subBtn)
 

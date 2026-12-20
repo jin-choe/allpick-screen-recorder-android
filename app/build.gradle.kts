@@ -11,8 +11,8 @@ android {
         applicationId = "org.allpick.screenrecorder"
         minSdk = 24
         targetSdk = 36
-        versionCode = 11
-        versionName = "1.3.1"
+        versionCode = 12
+        versionName = "1.3.2"
 
         // Google official AdMob test IDs by default (real IDs injected via CI secrets).
         val admobAppId = System.getenv("ADMOB_APP_ID")?.trim().takeUnless { it.isNullOrEmpty() }

@@ -19,13 +19,14 @@ import java.util.concurrent.atomic.AtomicBoolean
  * Manages AdMob Interstitial Ads with strict UX, Ad-Free subscription & AdMob policy safeguards:
  * - Skips ALL ads immediately when the user has an active Ad-Free subscription.
  * - NEVER shows an ad during countdown, active recording, or paused recording.
- * - Supports pre-use interstitial before starting a new recording (0 cooldown on first use,
- *   30s cooldown afterwards, up to 2200ms load wait so it never hangs).
- * - Supports post-use interstitial after a screen recording has stopped & saved (45s cooldown).
+ * - NEVER launches an out-of-app interstitial over other apps when recording stops in background.
+ * - Supports pre-use interstitial inside MainActivity before starting a new recording (0 cooldown
+ *   on first use, 60s cooldown afterwards, up to 2200ms load wait so it never hangs).
+ * - Supports post-recording interstitial strictly in-app when the user returns to MainActivity (90s cooldown).
  */
 object AdManager {
-    private const val COOLDOWN_MS = 45_000L
-    private const val PRE_USE_COOLDOWN_MS = 30_000L
+    private const val COOLDOWN_MS = 90_000L
+    private const val PRE_USE_COOLDOWN_MS = 60_000L
     private const val PRE_USE_WAIT_TIMEOUT_MS = 2_200L
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -42,6 +43,9 @@ object AdManager {
     @Volatile
     private var retryCount = 0
 
+    @Volatile
+    private var pendingPostRecordingInAppAd = false
+
     private var pendingPreUseWaiter: ((InterstitialAd?) -> Unit)? = null
 
     private fun isRobolectric(): Boolean =
@@ -51,6 +55,7 @@ object AdManager {
         ScreenRecordService.state.value.phase != RecordingPhase.IDLE
 
     fun clearCachedAd() {
+        pendingPostRecordingInAppAd = false
         mainHandler.post {
             interstitialAd = null
             val waiter = pendingPreUseWaiter
@@ -227,25 +232,40 @@ object AdManager {
         }
     }
 
+    /**
+     * Policy-safe post-recording handler: NEVER launches an out-of-app Activity over other apps.
+     * Instead, marks a pending in-app flag and preloads an interstitial so it only shows cleanly
+     * inside MainActivity when the user returns to our app (respecting cooldown).
+     */
     fun triggerAfterRecordingSaved(context: Context) {
         val appCtx = context.applicationContext
-        if (isRobolectric() || AdFreeBillingManager.isAdFree(appCtx)) return
-        mainHandler.postDelayed({
-            if (AdFreeBillingManager.isAdFree(appCtx)) return@postDelayed
-            if (isRecordingBusy()) return@postDelayed
-            if (!isReadyToShow(appCtx)) {
-                preloadInterstitial(appCtx)
-                return@postDelayed
-            }
-            try {
-                val intent = Intent(appCtx, InterstitialAdActivity::class.java).apply {
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
-                }
-                appCtx.startActivity(intent)
-            } catch (_: Exception) {
-                // Ignore if background activity launch is restricted on specific OEM ROMs
-            }
-        }, 450L)
+        if (isRobolectric() || AdFreeBillingManager.isAdFree(appCtx)) {
+            pendingPostRecordingInAppAd = false
+            return
+        }
+        pendingPostRecordingInAppAd = true
+        preloadInterstitial(appCtx)
+    }
+
+    /**
+     * Shows a pending post-recording interstitial strictly inside MainActivity (never out-of-app).
+     */
+    fun showPendingPostRecordingIfInApp(activity: Activity) {
+        if (!pendingPostRecordingInAppAd) return
+        pendingPostRecordingInAppAd = false
+        if (isRobolectric() ||
+            AdFreeBillingManager.isAdFree(activity) ||
+            isRecordingBusy() ||
+            activity.isFinishing ||
+            activity.isDestroyed
+        ) {
+            return
+        }
+        if (!isReadyToShow(activity)) {
+            preloadInterstitial(activity.applicationContext)
+            return
+        }
+        showInActivity(activity) {}
     }
 
     fun showInActivity(activity: Activity, onFinished: () -> Unit) {

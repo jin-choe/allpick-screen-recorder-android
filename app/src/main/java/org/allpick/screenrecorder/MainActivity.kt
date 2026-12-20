@@ -159,6 +159,7 @@ class MainActivity : AppCompatActivity() {
         updateLanguageButtonLabel()
         updateOverlayPermissionBanner()
         refreshRecordings()
+        AdManager.showPendingPostRecordingIfInApp(this)
     }
 
     override fun onPause() {
