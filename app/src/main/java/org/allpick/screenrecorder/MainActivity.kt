@@ -22,6 +22,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
@@ -80,6 +81,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var recordingsContainer: LinearLayout
     private lateinit var tvFooterInfo: TextView
     private lateinit var tvPrivacyLink: TextView
+    private lateinit var crossPromoContainer: LinearLayout
     private lateinit var adBannerContainer: FrameLayout
     private var bannerAdView: AdView? = null
 
@@ -145,7 +147,6 @@ class MainActivity : AppCompatActivity() {
         AdFreeBillingManager.addListener(adFreeListener)
         applyAdFreeUi(AdFreeBillingManager.isAdFree(this))
         AdManager.preloadInterstitial(this)
-        AllpickCrossPromo.attach(this, findViewById(R.id.crossPromoContainer))
     }
 
     override fun onResume() {
@@ -220,6 +221,7 @@ class MainActivity : AppCompatActivity() {
         recordingsContainer = findViewById(R.id.recordingsContainer)
         tvFooterInfo = findViewById(R.id.tvFooterInfo)
         tvPrivacyLink = findViewById(R.id.tvPrivacyLink)
+        crossPromoContainer = findViewById(R.id.crossPromoContainer)
         adBannerContainer = findViewById(R.id.adBannerContainer)
     }
 
@@ -231,12 +233,11 @@ class MainActivity : AppCompatActivity() {
             applyRight = true,
             applyBottom = false
         )
-        SystemBarsHelper.applySystemBarPadding(
+        SystemBarsHelper.applyContentSystemBarPadding(
             view = mainScrollView,
+            bottomBar = adBannerContainer,
             applyLeft = true,
-            applyTop = false,
-            applyRight = true,
-            applyBottom = false
+            applyRight = true
         )
         SystemBarsHelper.applySystemBarPadding(
             view = adBannerContainer,
@@ -377,6 +378,8 @@ class MainActivity : AppCompatActivity() {
             bannerAdView = null
             adBannerContainer.removeAllViews()
             adBannerContainer.visibility = View.GONE
+            crossPromoContainer.removeAllViews()
+            crossPromoContainer.visibility = View.GONE
         } else {
             btnRemoveAds.text = getString(R.string.btn_remove_ads)
             btnRemoveAds.setTextColor(Color.parseColor("#FDE68A"))
@@ -385,7 +388,13 @@ class MainActivity : AppCompatActivity() {
             if (bannerAdView == null) {
                 setupBannerAd()
             }
+            if (crossPromoContainer.childCount == 0) {
+                AllpickCrossPromo.attach(this, crossPromoContainer)
+            } else {
+                crossPromoContainer.visibility = View.VISIBLE
+            }
         }
+        ViewCompat.requestApplyInsets(window.decorView)
     }
 
     private fun setupBannerAd() {

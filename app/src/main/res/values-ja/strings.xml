@@ -144,4 +144,5 @@
     <string name="billing_already_owned">すでに広告なしサブスクリプションをご利用中です。</string>
     <string name="billing_restore_active">購入を復元しました！すべての広告が非表示になります。</string>
     <string name="billing_restore_none">このアカウントで有効な広告なしサブスクリプションが見つかりませんでした。</string>
+    <string name="btn_manage_subscription">サブスクリプションを管理</string>
 </resources>

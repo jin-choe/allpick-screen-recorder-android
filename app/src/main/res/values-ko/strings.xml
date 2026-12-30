@@ -144,4 +144,5 @@
     <string name="billing_already_owned">이미 광고 제거 구독이 활성화되어 있습니다.</string>
     <string name="billing_restore_active">구독이 복원되었습니다! 모든 광고가 제거됩니다.</string>
     <string name="billing_restore_none">현재 계정에서 활성화된 광고 제거 구독을 찾지 못했습니다.</string>
+    <string name="btn_manage_subscription">구독 관리</string>
 </resources>

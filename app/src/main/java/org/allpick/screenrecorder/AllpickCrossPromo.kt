@@ -46,6 +46,11 @@ object AllpickCrossPromo {
 
     fun attach(activity: Activity, container: LinearLayout?) {
         if (container == null) return
+        if (AdFreeBillingManager.isAdFree(activity)) {
+            container.removeAllViews()
+            container.visibility = View.GONE
+            return
+        }
         val currentPkg = activity.packageName
         val prefs = activity.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
@@ -61,7 +66,12 @@ object AllpickCrossPromo {
             val apps = parseLiveApps(fresh, currentPkg)
             Handler(Looper.getMainLooper()).post {
                 if (!activity.isFinishing && !activity.isDestroyed) {
-                    render(activity, container, apps)
+                    if (AdFreeBillingManager.isAdFree(activity)) {
+                        container.removeAllViews()
+                        container.visibility = View.GONE
+                    } else {
+                        render(activity, container, apps)
+                    }
                 }
             }
         }

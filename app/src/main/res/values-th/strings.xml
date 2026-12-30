@@ -144,4 +144,5 @@
     <string name="billing_already_owned">คุณใช้งานแพ็กเกจไม่มีโฆษณาอยู่แล้ว</string>
     <string name="billing_restore_active">กู้คืนการสมัครสมาชิกแล้ว! ลบโฆษณาทั้งหมดแล้ว</string>
     <string name="billing_restore_none">ไม่พบการสมัครสมาชิกแบบไม่มีโฆษณาที่ใช้งานอยู่สำหรับบัญชีนี้</string>
+    <string name="btn_manage_subscription">จัดการการสมัครสมาชิก</string>
 </resources>

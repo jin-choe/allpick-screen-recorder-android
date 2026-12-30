@@ -144,4 +144,5 @@
     <string name="billing_already_owned">您已拥有有效的免广告订阅。</string>
     <string name="billing_restore_active">已恢复订阅！所有广告已移除。</string>
     <string name="billing_restore_none">未找到此账号的有效免广告订阅。</string>
+    <string name="btn_manage_subscription">管理订阅</string>
 </resources>

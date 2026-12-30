@@ -11,6 +11,8 @@ import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ApplicationProvider
+import com.android.billingclient.api.BillingClient
+import com.android.billingclient.api.Purchase
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -207,6 +209,7 @@ class MainActivityRuntimeTest {
                 assertFalse(localizedCtx.getString(R.string.btn_remove_ads).isBlank())
                 assertFalse(localizedCtx.getString(R.string.adfree_dialog_title).isBlank())
                 assertFalse(localizedCtx.getString(R.string.billing_not_ready).isBlank())
+                assertFalse(localizedCtx.getString(R.string.btn_manage_subscription).isBlank())
                 assertTrue(localizedCtx.getString(R.string.adfree_price_monthly_format, "₩5,000").contains("₩5,000"))
                 assertTrue(localizedCtx.getString(R.string.adfree_price_yearly_format, "₩30,000").contains("₩30,000"))
 
@@ -361,6 +364,138 @@ class MainActivityRuntimeTest {
             controller.pause().stop().destroy()
         } finally {
             AdFreeBillingManager.setAdFreeForTest(ctx, false)
+        }
+    }
+
+    @Test
+    fun billing8_purchasePendingRevocationEdgeToEdgeAndDialogWorkEndToEnd() {
+        val ctx = ApplicationProvider.getApplicationContext<AllpickRecorderApp>()
+        val promoJson = """
+            {
+              "apps": [
+                {"packageId": "org.allpick.qrgenerator", "name": "QR", "subtitle": "Free", "badge": "Allpick", "live": true}
+              ]
+            }
+        """.trimIndent()
+        ctx.getSharedPreferences("allpick_cross_promo", Context.MODE_PRIVATE)
+            .edit().putString("catalog_json_v1", promoJson).commit()
+
+        try {
+            AdFreeBillingManager.setAdFreeForTest(ctx, false)
+            val controller = Robolectric.buildActivity(MainActivity::class.java)
+                .create()
+                .start()
+                .resume()
+                .visible()
+            val activity = controller.get()
+            val banner = activity.findViewById<View>(R.id.adBannerContainer)
+            val crossPromo = activity.findViewById<View>(R.id.crossPromoContainer)
+            val mainScroll = activity.findViewById<View>(R.id.mainScrollView)
+            assertEquals(View.VISIBLE, banner.visibility)
+            assertEquals(View.VISIBLE, crossPromo.visibility)
+
+            val zeroInsets = WindowInsetsCompat.Builder()
+                .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.NONE)
+                .build()
+            ViewCompat.dispatchApplyWindowInsets(mainScroll, zeroInsets)
+            val baseScrollBottom = mainScroll.paddingBottom
+
+            // 1. PENDING purchase JSON (purchaseState: 4) MUST NOT unlock Ad-Free
+            val pendingPurchase = Purchase(
+                """{"orderId":"GPA.0001","packageName":"org.allpick.screenrecorder","productId":"allpick_ad_free","productIds":["allpick_ad_free"],"purchaseTime":1700000000000,"purchaseState":4,"purchaseToken":"tok_pending","acknowledged":false}""",
+                "sig"
+            )
+            var pendingMsg: String? = null
+            AdFreeBillingManager.handlePurchasesUpdatedForTest(
+                activity,
+                BillingClient.BillingResponseCode.OK,
+                listOf(pendingPurchase)
+            ) { pendingMsg = it }
+            assertFalse(AdFreeBillingManager.isAdFree(activity))
+            assertEquals(activity.getString(R.string.billing_purchase_pending), pendingMsg)
+            assertEquals(View.VISIBLE, banner.visibility)
+
+            // 2. USER_CANCELED must stay silent (no error toast message)
+            var cancelMsg: String? = null
+            AdFreeBillingManager.handlePurchasesUpdatedForTest(
+                activity,
+                BillingClient.BillingResponseCode.USER_CANCELED,
+                null
+            ) { cancelMsg = it }
+            assertEquals(null, cancelMsg)
+
+            // 3. Dialog renders cleanly in FREE state (buttons enabled, no manage button)
+            val freeDialog = AdFreeDialog.showDialog(activity)
+            assertNotNull(freeDialog)
+            val freeDecor = freeDialog!!.window!!.decorView
+            assertTrue(freeDecor.findViewWithTag<View>(AdFreeDialog.TAG_MONTHLY_BTN).isEnabled)
+            assertTrue(freeDecor.findViewWithTag<View>(AdFreeDialog.TAG_YEARLY_BTN).isEnabled)
+            assertEquals(null, freeDecor.findViewWithTag<View>(AdFreeDialog.TAG_MANAGE_SUBSCRIPTION))
+            freeDialog.dismiss()
+
+            // 4. PURCHASED JSON (purchaseState: 0) unlocks Ad-Free, hides banner & cross-promo, moves bottom inset to scroll
+            val activePurchase = Purchase(
+                """{"orderId":"GPA.0002","packageName":"org.allpick.screenrecorder","productId":"allpick_ad_free","productIds":["allpick_ad_free"],"purchaseTime":1700000001000,"purchaseState":0,"purchaseToken":"tok_active","acknowledged":true}""",
+                "sig"
+            )
+            var successMsg: String? = null
+            AdFreeBillingManager.handlePurchasesUpdatedForTest(
+                activity,
+                BillingClient.BillingResponseCode.OK,
+                listOf(activePurchase)
+            ) { successMsg = it }
+            assertTrue(AdFreeBillingManager.isAdFree(activity))
+            assertEquals(activity.getString(R.string.billing_purchase_success), successMsg)
+            assertEquals(View.GONE, banner.visibility)
+            assertEquals(View.GONE, crossPromo.visibility)
+
+            val navInsets = WindowInsetsCompat.Builder()
+                .setInsets(WindowInsetsCompat.Type.systemBars(), Insets.of(0, 84, 0, 72))
+                .build()
+            ViewCompat.dispatchApplyWindowInsets(mainScroll, navInsets)
+            assertEquals(baseScrollBottom + 72, mainScroll.paddingBottom)
+
+            var preUseRan = false
+            AdManager.showBeforeAction(activity) { preUseRan = true }
+            assertTrue(preUseRan)
+            AdManager.triggerAfterRecordingSaved(activity)
+            AdManager.showPendingPostRecordingIfInApp(activity)
+            assertFalse(AdManager.isReadyToShow(activity))
+
+            // 5. Dialog renders cleanly in SUBSCRIBED state (buttons disabled, manage button visible)
+            val activeDialog = AdFreeDialog.showDialog(activity)
+            assertNotNull(activeDialog)
+            val activeDecor = activeDialog!!.window!!.decorView
+            assertFalse(activeDecor.findViewWithTag<View>(AdFreeDialog.TAG_MONTHLY_BTN).isEnabled)
+            assertFalse(activeDecor.findViewWithTag<View>(AdFreeDialog.TAG_YEARLY_BTN).isEnabled)
+            val manageBtn = activeDecor.findViewWithTag<Button>(AdFreeDialog.TAG_MANAGE_SUBSCRIPTION)
+            assertNotNull(manageBtn)
+            assertEquals(activity.getString(R.string.btn_manage_subscription), manageBtn.text.toString())
+            activeDialog.dismiss()
+
+            // 6. Query error (!OK) preserves cached true entitlement
+            AdFreeBillingManager.applyQueriedPurchasesForTest(
+                activity,
+                BillingClient.BillingResponseCode.SERVICE_UNAVAILABLE,
+                emptyList()
+            )
+            assertTrue(AdFreeBillingManager.isAdFree(activity))
+            assertEquals(View.GONE, banner.visibility)
+
+            // 7. Query OK with empty list revokes entitlement and restores banner + cross-promo
+            AdFreeBillingManager.applyQueriedPurchasesForTest(
+                activity,
+                BillingClient.BillingResponseCode.OK,
+                emptyList()
+            )
+            assertFalse(AdFreeBillingManager.isAdFree(activity))
+            assertEquals(View.VISIBLE, banner.visibility)
+            assertEquals(View.VISIBLE, crossPromo.visibility)
+
+            controller.pause().stop().destroy()
+        } finally {
+            AdFreeBillingManager.setAdFreeForTest(ctx, false)
+            ctx.getSharedPreferences("allpick_cross_promo", Context.MODE_PRIVATE).edit().clear().commit()
         }
     }
 

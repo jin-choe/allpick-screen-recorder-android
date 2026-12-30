@@ -144,4 +144,5 @@
     <string name="billing_already_owned">Sua assinatura Sem anúncios já está ativa.</string>
     <string name="billing_restore_active">Assinatura restaurada! Todos os anúncios foram removidos.</string>
     <string name="billing_restore_none">Nenhuma assinatura Sem anúncios ativa encontrada para esta conta.</string>
+    <string name="btn_manage_subscription">Gerenciar assinatura</string>
 </resources>

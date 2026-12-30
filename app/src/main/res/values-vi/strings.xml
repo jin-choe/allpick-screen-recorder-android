@@ -144,4 +144,5 @@
     <string name="billing_already_owned">Gói Không quảng cáo của bạn đã được kích hoạt.</string>
     <string name="billing_restore_active">Đã khôi phục gói đăng ký! Toàn bộ quảng cáo đã được xóa.</string>
     <string name="billing_restore_none">Không tìm thấy gói Không quảng cáo nào đang hoạt động cho tài khoản này.</string>
+    <string name="btn_manage_subscription">Quản lý gói đăng ký</string>
 </resources>

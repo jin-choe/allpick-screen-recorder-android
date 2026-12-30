@@ -59,6 +59,48 @@ object SystemBarsHelper {
             windowInsets
         }
 
+        requestApplyInsetsWhenAttached(view)
+    }
+
+    /**
+     * Applies side insets to scrollable content and dynamically moves bottom system-bar / IME
+     * padding onto the content whenever [bottomBar] is null or GONE (e.g., ad-free subscribers).
+     */
+    fun applyContentSystemBarPadding(
+        view: View,
+        bottomBar: View? = null,
+        applyLeft: Boolean = true,
+        applyRight: Boolean = true
+    ) {
+        val baseLeft = view.paddingLeft
+        val baseTop = view.paddingTop
+        val baseRight = view.paddingRight
+        val baseBottom = view.paddingBottom
+
+        ViewCompat.setOnApplyWindowInsetsListener(view) { v, windowInsets ->
+            val bars = windowInsets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            val ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
+            val bottomBarVisible = bottomBar != null && bottomBar.visibility != View.GONE
+            val extraBottom = if (!bottomBarVisible) {
+                maxOf(bars.bottom, ime.bottom)
+            } else {
+                maxOf(0, ime.bottom - bars.bottom)
+            }
+            v.setPadding(
+                if (applyLeft) baseLeft + bars.left else baseLeft,
+                baseTop,
+                if (applyRight) baseRight + bars.right else baseRight,
+                baseBottom + extraBottom
+            )
+            windowInsets
+        }
+
+        requestApplyInsetsWhenAttached(view)
+    }
+
+    private fun requestApplyInsetsWhenAttached(view: View) {
         if (view.isAttachedToWindow) {
             ViewCompat.requestApplyInsets(view)
         } else {

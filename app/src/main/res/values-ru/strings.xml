@@ -144,4 +144,5 @@
     <string name="billing_already_owned">Ваша подписка «Без рекламы» уже активна.</string>
     <string name="billing_restore_active">Подписка восстановлена! Вся реклама отключена.</string>
     <string name="billing_restore_none">Для этого аккаунта не найдено активной подписки «Без рекламы».</string>
+    <string name="btn_manage_subscription">Управление подпиской</string>
 </resources>

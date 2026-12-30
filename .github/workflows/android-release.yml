@@ -40,6 +40,7 @@ jobs:
           KS_PATH="${RUNNER_TEMP}/allpick-recorder-release.p12"
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 --decode > "$KS_PATH"
+            echo "is_signed_release=true" >> $GITHUB_OUTPUT
             echo "ks_path=$KS_PATH" >> $GITHUB_OUTPUT
             echo "store_pass=$STORE_PASS" >> $GITHUB_OUTPUT
             echo "key_alias=$KEY_ALIAS" >> $GITHUB_OUTPUT
@@ -55,6 +56,7 @@ jobs:
               -storepass "$EPHEMERAL_PASS" \
               -keypass "$EPHEMERAL_PASS" \
               -dname "CN=Allpick Screen Recorder, O=Allpick, C=KR"
+            echo "is_signed_release=false" >> $GITHUB_OUTPUT
             echo "ks_path=$KS_PATH" >> $GITHUB_OUTPUT
             echo "store_pass=$EPHEMERAL_PASS" >> $GITHUB_OUTPUT
             echo "key_alias=allpick_recorder" >> $GITHUB_OUTPUT
@@ -74,6 +76,11 @@ jobs:
           gradle testDebugUnitTest assembleRelease bundleRelease --no-daemon --stacktrace
 
       - name: Verify Built Release APK Manifest & Signature
+        env:
+          IS_SIGNED_RELEASE: ${{ steps.signing.outputs.is_signed_release }}
+          ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
+          ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
+          ADMOB_INTERSTITIAL_ID: ${{ secrets.ADMOB_INTERSTITIAL_ID }}
         run: |
           BUILD_TOOLS_DIR=$(find "${ANDROID_HOME}/build-tools" -maxdepth 1 -mindepth 1 -type d | sort -V | tail -n 1)
           echo "Using build-tools: $BUILD_TOOLS_DIR"
@@ -88,6 +95,19 @@ jobs:
           if ! echo "$MANIFEST_DUMP" | grep -q "com.google.android.gms.ads.APPLICATION_ID"; then
             echo "ERROR: AdMob APPLICATION_ID missing from built APK!"
             exit 1
+          fi
+          if [ "$IS_SIGNED_RELEASE" = "true" ]; then
+            if echo "$MANIFEST_DUMP" | grep -q "3940256099942544"; then
+              echo "ERROR: Google AdMob test ID (3940256099942544) detected in signed release APK manifest!"
+              exit 1
+            fi
+            for ID_NAME in ADMOB_APP_ID ADMOB_BANNER_ID ADMOB_INTERSTITIAL_ID; do
+              ID_VAL="${!ID_NAME}"
+              if [ -z "$ID_VAL" ] || echo "$ID_VAL" | grep -q "3940256099942544"; then
+                echo "ERROR: $ID_NAME is missing or uses Google AdMob test ID (3940256099942544) in signed release build!"
+                exit 1
+              fi
+            done
           fi
 
           "$BUILD_TOOLS_DIR/apksigner" verify --verbose "$APK"

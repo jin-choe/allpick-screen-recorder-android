@@ -144,4 +144,5 @@
     <string name="billing_already_owned">Tu suscripción Sin anuncios ya está activa.</string>
     <string name="billing_restore_active">¡Suscripción restaurada! Todos los anuncios fueron eliminados.</string>
     <string name="billing_restore_none">No se encontró ninguna suscripción Sin anuncios activa para esta cuenta.</string>
+    <string name="btn_manage_subscription">Gestionar suscripción</string>
 </resources>

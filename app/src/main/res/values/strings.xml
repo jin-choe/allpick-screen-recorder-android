@@ -144,4 +144,5 @@
     <string name="billing_already_owned">Your Ad-Free subscription is already active.</string>
     <string name="billing_restore_active">Subscription restored! All ads are removed.</string>
     <string name="billing_restore_none">No active Ad-Free subscription found for this account.</string>
+    <string name="btn_manage_subscription">Manage Subscription</string>
 </resources>
